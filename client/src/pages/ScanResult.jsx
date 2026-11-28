@@ -1,0 +1,185 @@
+import { useParams, Link } from 'react-router-dom';
+import { Download, AlertCircle, ArrowLeft, Info } from 'lucide-react';
+import { useScanPolling } from '../hooks/useScanPolling';
+import { downloadBlob } from '../api/endpoints';
+import ProgressSteps from '../components/ProgressSteps';
+import ScoreGauge from '../components/ScoreGauge';
+import HeaderCard from '../components/HeaderCard';
+import FindingList from '../components/FindingList';
+import RiskBadge from '../components/RiskBadge';
+
+const HEADER_CARDS = [
+  { key: 'csp', title: 'Content-Security-Policy', rawKey: 'content-security-policy' },
+  { key: 'hsts', title: 'Strict-Transport-Security', rawKey: 'strict-transport-security' },
+  { key: 'httpsRedirect', title: 'HTTP to HTTPS Redirect', rawKey: null },
+  { key: 'xfo', title: 'X-Frame-Options / frame-ancestors', rawKey: 'x-frame-options' },
+  { key: 'xcto', title: 'X-Content-Type-Options', rawKey: 'x-content-type-options' },
+  { key: 'referrer', title: 'Referrer-Policy', rawKey: 'referrer-policy' },
+  { key: 'permissions', title: 'Permissions-Policy', rawKey: 'permissions-policy' },
+  { key: 'coop', title: 'Cross-Origin-Opener-Policy', rawKey: 'cross-origin-opener-policy' },
+  { key: 'corp', title: 'Cross-Origin-Resource-Policy', rawKey: 'cross-origin-resource-policy' }
+];
+
+export default function ScanResult() {
+  const { id } = useParams();
+  const { data: scan, isLoading, isError, error } = useScanPolling(id);
+
+  if (isLoading) {
+    return <div className="p-8 text-center text-slate-600">Loading scan {id}...</div>;
+  }
+
+  if (isError) {
+    return (
+      <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-red-800">
+        {error?.response?.data?.error || 'Could not load scan result.'}
+      </div>
+    );
+  }
+
+  if (!scan) return null;
+
+  if (scan.status === 'queued' || scan.status === 'running') {
+    return (
+      <div className="space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-xl font-bold text-slate-900">Scanning {scan.url}</h1>
+            <p className="text-sm text-slate-500">Polling every second until analysis completes...</p>
+          </div>
+        </div>
+        <ProgressSteps currentStep={scan.progressStep || scan.status} />
+      </div>
+    );
+  }
+
+  if (scan.status === 'failed') {
+    return (
+      <div className="bg-white rounded-xl border border-red-200 p-6 space-y-4">
+        <div className="flex items-center gap-2 text-red-700 font-bold text-lg">
+          <AlertCircle className="w-5 h-5" />
+          Scan Failed
+        </div>
+        <p className="text-sm text-slate-700">{scan.error || 'Unknown scanning error'}</p>
+        <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 underline">
+          <ArrowLeft className="w-4 h-4" /> Scan another URL
+        </Link>
+      </div>
+    );
+  }
+
+  const headers = scan.headers || {};
+  const headerScores = scan.headerScores || {};
+
+  return (
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <Link to="/" className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1">
+            <ArrowLeft className="w-3.5 h-3.5" /> New Scan
+          </Link>
+          <h1 className="text-2xl font-bold text-slate-900 break-all">{scan.url}</h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Rules: {scan.rulesVersion} · Consistency:{' '}
+            {typeof scan.consistency === 'number' ? `${Math.round(scan.consistency * 100)}%` : 'N/A'} ·{' '}
+            {new Date(scan.createdAt).toLocaleString()}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => downloadBlob(`/scans/${scan.id}/report.pdf`, `headerguard-${scan.id}.pdf`)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"
+          >
+            <Download className="w-4 h-4" /> Download PDF
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadBlob(`/scans/${scan.id}/report.json`, `headerguard-${scan.id}.json`)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50"
+          >
+            <Download className="w-4 h-4" /> Export JSON
+          </button>
+        </div>
+      </div>
+
+      <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+        <Info className="w-4 h-4 shrink-0 mt-0.5" />
+        <span>
+          <strong>Disclaimer:</strong> A header score reflects HTTP response header configuration
+          only and is <strong>not</strong> a full web security test or penetration test.
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <ScoreGauge score={scan.score} riskIndex={scan.riskIndex} riskClass={scan.riskClass} />
+
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 className="font-bold text-slate-900">Summary & Model Predictions</h3>
+
+          {scan.overrideReasons?.length > 0 && (
+            <div className="p-3 rounded-lg bg-orange-50 border border-orange-200 text-xs text-orange-900">
+              <strong>Critical Override Applied:</strong> {scan.overrideReasons.join(' ')}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {(scan.predictions || []).map((pred) => (
+              <div
+                key={pred.modelName}
+                className="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between"
+              >
+                <div>
+                  <div className="text-xs font-bold uppercase text-slate-700">{pred.modelName}</div>
+                  <div className="text-[11px] text-slate-500">{pred.modelVersion}</div>
+                </div>
+                <RiskBadge riskClass={pred.predictedClass} />
+              </div>
+            ))}
+          </div>
+
+          {scan.redirectChain?.length > 0 && (
+            <div>
+              <h4 className="text-xs font-semibold uppercase text-slate-500 mb-1.5">
+                Redirect Chain ({scan.redirectChain.length})
+              </h4>
+              <ul className="text-xs font-mono text-slate-600 space-y-1">
+                {scan.redirectChain.map((hop, idx) => (
+                  <li key={idx}>
+                    [{hop.statusCode}] {hop.from} → {hop.to}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-slate-900">Per-Header Inspection</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {HEADER_CARDS.map((card) => {
+            const rawVal = card.rawKey
+              ? headers[card.rawKey]
+              : scan.httpsRedirect?.evidence || scan.httpsRedirect?.status;
+            return (
+              <HeaderCard
+                key={card.key}
+                title={card.title}
+                quality={headerScores[card.key]}
+                rawValue={rawVal}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-slate-900">
+          Ranked Findings & Copy-Paste Fixes ({scan.findings?.length || 0})
+        </h2>
+        <FindingList findings={scan.findings} />
+      </section>
+    </div>
+  );
+}
