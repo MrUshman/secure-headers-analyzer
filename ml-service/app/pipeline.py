@@ -4,10 +4,14 @@ import time
 from typing import Any, Dict, List, Tuple
 
 import joblib
-import mlflow
 import numpy as np
 import shap
 import torch
+
+try:
+    import mlflow
+except ImportError:
+    mlflow = None
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
@@ -212,19 +216,20 @@ def train_and_evaluate(samples: List[TrainSample], params: Dict[str, Any]):
     )
     torch.save(abnn_model.state_dict(), ABNN_PATH)
 
-    try:
-        mlflow.set_experiment("headerguard-hhshaf")
-        for r in runs:
-            with mlflow.start_run(run_name=f"{r['name']}-{split_hash}"):
-                mlflow.log_params(r["params"])
-                mlflow.log_metrics({
-                    "accuracy": r["metrics"]["accuracy"],
-                    "f1": r["metrics"]["f1"],
-                    "fpr": r["metrics"]["fpr"],
-                    "fnr": r["metrics"]["fnr"],
-                })
-    except Exception:
-        pass
+    if mlflow is not None:
+        try:
+            mlflow.set_experiment("headerguard-hhshaf")
+            for r in runs:
+                with mlflow.start_run(run_name=f"{r['name']}-{split_hash}"):
+                    mlflow.log_params(r["params"])
+                    mlflow.log_metrics({
+                        "accuracy": r["metrics"]["accuracy"],
+                        "f1": r["metrics"]["f1"],
+                        "fpr": r["metrics"]["fpr"],
+                        "fnr": r["metrics"]["fnr"],
+                    })
+        except Exception:
+            pass
 
     return {
         "sampleCount": len(samples),
