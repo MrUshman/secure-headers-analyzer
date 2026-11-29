@@ -4,6 +4,8 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { Shield, Lock, ArrowRight, AlertTriangle } from 'lucide-react';
 import { scanApi } from '../api/endpoints';
 import RiskBadge from '../components/RiskBadge';
+import LearnHeader from '../components/LearnHeader';
+import { getLetterGrade } from '../utils/grade';
 
 const HEADER_EXPLANATIONS = [
   { name: 'Content-Security-Policy (25%)', desc: 'Restricts script, style, and frame sources to mitigate XSS and data injection.' },
@@ -61,15 +63,15 @@ export default function Home() {
 
   return (
     <div className="space-y-10">
-      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm">
+      <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-4">
             <Shield className="w-4 h-4" /> H-HSHAF Security Header Analyzer
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
             Audit HTTP Security Headers with Evidence & Exact Fixes
           </h1>
-          <p className="mt-3 text-slate-600 text-base">
+          <p className="mt-3 text-slate-600 dark:text-slate-300 text-base">
             Enter a target URL to safely inspect its HTTP response headers, compute a 0–100 RBSA
             score and risk level, and generate copy-paste server configurations.
           </p>
@@ -77,7 +79,7 @@ export default function Home() {
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4 max-w-3xl">
           {errorMsg && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700 flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -90,24 +92,24 @@ export default function Home() {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://example.com"
-              className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
             />
             <button
               type="submit"
               disabled={scanMutation.isPending}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white font-semibold text-sm hover:bg-slate-800 dark:hover:bg-emerald-700 disabled:opacity-50"
             >
               {scanMutation.isPending ? 'Queuing...' : 'Scan Headers'}
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+          <label className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={authorized}
               onChange={(e) => setAuthorized(e.target.checked)}
-              className="mt-1 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              className="mt-1 rounded border-slate-300 dark:border-slate-700 text-emerald-600 focus:ring-emerald-500"
             />
             <span>
               I confirm that <strong>I am authorized to scan this site</strong> and understand
@@ -119,13 +121,13 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowAdvanced((s) => !s)}
-              className="text-xs font-semibold text-slate-600 hover:text-slate-900 underline"
+              className="text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 underline"
             >
               {showAdvanced ? 'Hide advanced scan options' : 'Show advanced scan options'}
             </button>
 
             {showAdvanced && (
-              <div className="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+              <div className="mt-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 dark:text-slate-300">
                 <label className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -165,38 +167,44 @@ export default function Home() {
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
             <Lock className="w-5 h-5 text-emerald-600" />
-            <h2 className="text-lg font-bold text-slate-900">Evaluated Security Headers</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Evaluated Security Headers</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {HEADER_EXPLANATIONS.map((h) => (
-              <div key={h.name} className="p-3 rounded-lg bg-slate-50 border border-slate-200">
-                <div className="font-semibold text-xs text-slate-900">{h.name}</div>
-                <p className="text-xs text-slate-600 mt-1">{h.desc}</p>
+              <div key={h.name} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div className="font-semibold text-xs text-slate-900 dark:text-slate-100">{h.name}</div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{h.desc}</p>
               </div>
             ))}
           </div>
+          <LearnHeader />
         </div>
 
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-          <h2 className="text-lg font-bold text-slate-900 mb-4">Recent Scans</h2>
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-4">Recent Scans</h2>
           {recentQuery.isLoading ? (
-            <p className="text-sm text-slate-500">Loading recent scans...</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Loading recent scans...</p>
           ) : (recentQuery.data?.items || []).length === 0 ? (
-            <p className="text-sm text-slate-500">No completed scans yet. Start one above!</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">No completed scans yet. Start one above!</p>
           ) : (
             <ul className="space-y-3">
               {recentQuery.data.items.map((item) => (
                 <li key={item.id}>
                   <Link
                     to={`/scans/${item.id}`}
-                    className="block p-3 rounded-lg border border-slate-200 hover:border-slate-400 transition"
+                    className="block p-3 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition"
                   >
-                    <div className="text-sm font-medium text-slate-900 truncate">{item.url}</div>
-                    <div className="mt-1.5 flex items-center justify-between">
-                      <span className="text-xs font-bold text-slate-700">
+                    <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">{item.url}</div>
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        {typeof item.score === 'number' && (
+                          <span className={`px-1.5 py-0.5 rounded border text-[11px] font-bold ${getLetterGrade(item.score).badgeClass}`}>
+                            {getLetterGrade(item.score).grade}
+                          </span>
+                        )}
                         Score: {item.score ?? '-'}/100
                       </span>
                       <RiskBadge riskClass={item.riskClass} />

@@ -29,29 +29,29 @@ export default function LabelTool() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Blind Labeling Tool</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Blind Labeling Tool</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Annotate ground-truth risk labels from raw HTTP headers without seeing RBSA scores.
         </p>
       </div>
 
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <div className="text-xs text-slate-500">Total Labels</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.totalLabels}</div>
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Total Labels</div>
+            <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{stats.totalLabels}</div>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <div className="text-xs text-slate-500">Unique Scans Labeled</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.uniqueScansLabeled}</div>
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Unique Scans Labeled</div>
+            <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{stats.uniqueScansLabeled}</div>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <div className="text-xs text-slate-500">Double-Labeled Pairs</div>
-            <div className="text-2xl font-bold text-slate-900">{stats.doubleLabeledScans}</div>
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Double-Labeled Pairs</div>
+            <div className="text-2xl font-bold text-slate-900 dark:text-slate-100">{stats.doubleLabeledScans}</div>
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <div className="text-xs text-slate-500">Cohen&apos;s Kappa (κ)</div>
-            <div className="text-2xl font-bold text-emerald-700">
+          <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Cohen&apos;s Kappa (κ)</div>
+            <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">
               {stats.kappa !== null ? stats.kappa : 'N/A'}
             </div>
           </div>
@@ -59,9 +59,9 @@ export default function LabelTool() {
       )}
 
       {queueQuery.isLoading ? (
-        <div className="p-8 text-center text-slate-500">Loading labeling queue...</div>
+        <div className="p-8 text-center text-slate-500 dark:text-slate-400">Loading labeling queue...</div>
       ) : queue.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
           No unlabeled completed scans remaining in your queue.
         </div>
       ) : (

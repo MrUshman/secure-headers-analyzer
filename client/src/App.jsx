@@ -13,6 +13,10 @@ import Register from './pages/Register';
 import BatchDashboard from './pages/BatchDashboard';
 import LabelTool from './pages/LabelTool';
 import ModelLab from './pages/ModelLab';
+import Learn from './pages/Learn';
+import CspBuilder from './pages/CspBuilder';
+import About from './pages/About';
+import Monitoring from './pages/Monitoring';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,6 +36,10 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/scans/:id" element={<ScanResult />} />
+              <Route path="/learn" element={<Learn />} />
+              <Route path="/learn/:header" element={<Learn />} />
+              <Route path="/csp-builder" element={<CspBuilder />} />
+              <Route path="/about" element={<About />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               <Route
@@ -47,6 +55,14 @@ export default function App() {
                 element={
                   <ProtectedRoute>
                     <Compare />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/monitoring"
+                element={
+                  <ProtectedRoute>
+                    <Monitoring />
                   </ProtectedRoute>
                 }
               />

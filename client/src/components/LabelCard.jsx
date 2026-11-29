@@ -34,14 +34,14 @@ export default function LabelCard({ item, onSubmit, submitting }) {
   return (
     <form
       onSubmit={handleSave}
-      className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-5"
+      className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+          <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Blind Sample (RBSA Score Hidden)
           </span>
-          <div className="text-sm font-medium text-slate-800 mt-0.5">
+          <div className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">
             Protocol: <span className="font-mono uppercase">{item.protocol}</span> · Category:{' '}
             <span className="capitalize">{item.category}</span> · Consistency:{' '}
             {typeof item.consistency === 'number' ? `${Math.round(item.consistency * 100)}%` : 'N/A'}

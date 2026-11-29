@@ -6,7 +6,8 @@ const {
   listRecentPublicScans,
   compareScans,
   downloadScanPdf,
-  downloadScanJson
+  downloadScanJson,
+  downloadFixAll
 } = require('../controllers/scanController');
 const { requireAuth, optionalAuth } = require('../middleware/auth');
 const { validateBody } = require('../middleware/validate');
@@ -21,6 +22,7 @@ router.get('/compare', requireAuth, compareScans);
 router.get('/', requireAuth, listScans);
 router.get('/:id/report.pdf', optionalAuth, downloadScanPdf);
 router.get('/:id/report.json', optionalAuth, downloadScanJson);
+router.get('/:id/fix-all', optionalAuth, downloadFixAll);
 router.get('/:id', optionalAuth, getScanById);
 
 module.exports = router;

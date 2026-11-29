@@ -41,8 +41,8 @@ export default function ModelLab() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">H-HSHAF Model Lab</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">H-HSHAF Model Lab</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Measured evaluation metrics for RBSA, Random Forest, XGBoost, PyTorch ABNN, and Hybrid Fusion.
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function ModelLab() {
           <button
             type="button"
             onClick={() => modelApi.exportDataset()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
           >
             <Download className="w-4 h-4" /> Export Anonymized CSV
           </button>
@@ -59,7 +59,7 @@ export default function ModelLab() {
             type="button"
             onClick={() => trainMutation.mutate({})}
             disabled={trainMutation.isPending}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-emerald-700 disabled:opacity-50"
           >
             <Play className="w-4 h-4" />
             {trainMutation.isPending ? 'Training Pipeline...' : 'Train & Evaluate Models'}

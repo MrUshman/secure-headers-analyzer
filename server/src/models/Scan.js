@@ -13,7 +13,8 @@ const findingSchema = new mongoose.Schema(
       nginx: String,
       apache: String,
       iis: String,
-      express: String
+      express: String,
+      cloudflare: String
     }
   },
   { _id: false }
@@ -26,6 +27,7 @@ const scanSchema = new mongoose.Schema(
     requestedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     guestSessionId: { type: String, default: null },
     batchId: { type: mongoose.Schema.Types.ObjectId, ref: 'Batch', default: null },
+    monitorId: { type: mongoose.Schema.Types.ObjectId, ref: 'Monitor', default: null },
     status: {
       type: String,
       enum: ['queued', 'running', 'done', 'failed'],

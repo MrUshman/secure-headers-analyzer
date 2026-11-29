@@ -3,6 +3,7 @@ const Scan = require('../models/Scan');
 const Prediction = require('../models/Prediction');
 const { enqueueScanJob } = require('../queue/scanQueue');
 const { buildScanPdfBuffer } = require('../services/pdfReport');
+const { buildFixAll } = require('../engine/remediation/fixAll');
 const { recordAudit } = require('../middleware/audit');
 
 function canAccessScan(scan, user) {
@@ -282,6 +283,17 @@ async function downloadScanJson(req, res, next) {
   }
 }
 
+async function downloadFixAll(req, res, next) {
+  try {
+    const scan = await Scan.findById(req.params.id).lean();
+    if (!scan) return res.status(404).json({ error: 'Scan not found' });
+    if (!canAccessScan(scan, req.user)) return res.status(403).json({ error: 'Access denied' });
+    return res.json(buildFixAll(scan.findings));
+  } catch (err) {
+    return next(err);
+  }
+}
+
 module.exports = {
   createScan,
   getScanById,
@@ -289,5 +301,6 @@ module.exports = {
   listRecentPublicScans,
   compareScans,
   downloadScanPdf,
-  downloadScanJson
+  downloadScanJson,
+  downloadFixAll
 };

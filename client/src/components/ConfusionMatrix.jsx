@@ -4,15 +4,15 @@ export default function ConfusionMatrix({ title, matrix }) {
   if (!Array.isArray(matrix) || matrix.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4">
-      <h4 className="text-sm font-semibold text-slate-800 mb-3">{title}</h4>
+    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">
+      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-3">{title}</h4>
       <div className="overflow-x-auto">
         <table className="text-xs text-center border-collapse w-full">
           <thead>
             <tr>
-              <th className="p-1.5 text-slate-500">True \ Pred</th>
+              <th className="p-1.5 text-slate-500 dark:text-slate-400">True \ Pred</th>
               {LABELS.map((l) => (
-                <th key={l} className="p-1.5 font-semibold text-slate-700">
+                <th key={l} className="p-1.5 font-semibold text-slate-700 dark:text-slate-200">
                   {l}
                 </th>
               ))}
@@ -21,12 +21,14 @@ export default function ConfusionMatrix({ title, matrix }) {
           <tbody>
             {matrix.map((row, rIdx) => (
               <tr key={rIdx}>
-                <td className="p-1.5 font-semibold text-slate-700">{LABELS[rIdx] || rIdx}</td>
+                <td className="p-1.5 font-semibold text-slate-700 dark:text-slate-200">{LABELS[rIdx] || rIdx}</td>
                 {row.map((val, cIdx) => (
                   <td
                     key={cIdx}
-                    className={`p-2 border border-slate-200 font-mono ${
-                      rIdx === cIdx ? 'bg-emerald-50 font-bold text-emerald-900' : 'bg-slate-50'
+                    className={`p-2 border border-slate-200 dark:border-slate-700 font-mono ${
+                      rIdx === cIdx
+                        ? 'bg-emerald-50 dark:bg-emerald-950/60 font-bold text-emerald-900 dark:text-emerald-300'
+                        : 'bg-slate-50 dark:bg-slate-800/60 text-slate-800 dark:text-slate-200'
                     }`}
                   >
                     {val}

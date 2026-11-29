@@ -5,7 +5,8 @@ const TABS = [
   { key: 'nginx', label: 'Nginx' },
   { key: 'apache', label: 'Apache' },
   { key: 'iis', label: 'IIS' },
-  { key: 'express', label: 'Express (Helmet)' }
+  { key: 'express', label: 'Express (Helmet)' },
+  { key: 'cloudflare', label: 'Cloudflare' }
 ];
 
 export default function FixSnippet({ snippets = {} }) {

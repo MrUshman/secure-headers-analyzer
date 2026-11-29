@@ -24,8 +24,8 @@ export function RiskPieChart({ distribution = {} }) {
   const data = Object.entries(distribution).map(([name, value]) => ({ name, value }));
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4 h-72">
-      <h4 className="text-sm font-semibold text-slate-800 mb-2">Risk Class Distribution</h4>
+    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 h-72">
+      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">Risk Class Distribution</h4>
       <ResponsiveContainer width="100%" height="88%">
         <RPieChart>
           <Pie data={data} dataKey="value" nameKey="name" outerRadius={80} label>
@@ -42,8 +42,8 @@ export function RiskPieChart({ distribution = {} }) {
 
 export function AdoptionBarChart({ title, data = [] }) {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4 h-72">
-      <h4 className="text-sm font-semibold text-slate-800 mb-2">{title}</h4>
+    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 h-72">
+      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">{title}</h4>
       <ResponsiveContainer width="100%" height="88%">
         <RBarChart data={data}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -69,8 +69,8 @@ export function TrendChart({ scans = [] }) {
   if (data.length === 0) return null;
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-4 h-64">
-      <h4 className="text-sm font-semibold text-slate-800 mb-2">Security Score Trend</h4>
+    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 h-64">
+      <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">Security Score Trend</h4>
       <ResponsiveContainer width="100%" height="85%">
         <LineChart data={data}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />

@@ -35,20 +35,20 @@ export default function Compare() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Compare Scans</h1>
-        <p className="text-sm text-slate-500">Inspect score deltas and added/removed/changed headers over time.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Compare Scans</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Inspect score deltas and added/removed/changed headers over time.</p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-xl border border-slate-200 p-4 grid grid-cols-1 md:grid-cols-3 gap-3 items-end"
+        className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 grid grid-cols-1 md:grid-cols-3 gap-3 items-end"
       >
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Baseline Scan (A)</label>
+          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Baseline Scan (A)</label>
           <select
             value={scanA}
             onChange={(e) => setScanA(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
           >
             <option value="">Select scan A...</option>
             {options.map((s) => (
@@ -60,11 +60,11 @@ export default function Compare() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-600 mb-1">Target Scan (B)</label>
+          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target Scan (B)</label>
           <select
             value={scanB}
             onChange={(e) => setScanB(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
           >
             <option value="">Select scan B...</option>
             {options.map((s) => (
@@ -78,7 +78,7 @@ export default function Compare() {
         <button
           type="submit"
           disabled={!scanA || !scanB}
-          className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold disabled:opacity-40"
+          className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold disabled:opacity-40"
         >
           Compare
         </button>

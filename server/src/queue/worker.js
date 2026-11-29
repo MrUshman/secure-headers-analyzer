@@ -9,6 +9,7 @@ const { safeFetch } = require('../scanner/safeFetch');
 const { scanMultiPage } = require('../scanner/multiPage');
 const { analyzeHeaders } = require('../engine');
 const { predictScan } = require('../services/mlClient');
+const { finishMonitorRun } = require('../controllers/monitorController');
 const { QUEUE_NAME } = require('./scanQueue');
 
 async function processScanJob(scanId, fetchOptions = {}) {
@@ -99,6 +100,7 @@ async function processScanJob(scanId, fetchOptions = {}) {
     scan.status = 'done';
     scan.progressStep = 'done';
     await scan.save();
+    await finishMonitorRun(scan);
 
     await Prediction.findOneAndUpdate(
       { scanId: scan._id, modelName: 'rbsa' },
@@ -148,6 +150,7 @@ async function processScanJob(scanId, fetchOptions = {}) {
     scan.progressStep = 'failed';
     scan.error = err.message;
     await scan.save();
+    await finishMonitorRun(scan);
 
     if (scan.batchId) {
       const remaining = await Scan.countDocuments({

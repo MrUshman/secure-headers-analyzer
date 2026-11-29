@@ -9,7 +9,8 @@
       "nginx": "add_header Content-Security-Policy \"default-src 'self'; script-src 'self' 'nonce-$request_id'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\" always;",
       "apache": "Header always set Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\"",
       "iis": "<add name=\"Content-Security-Policy\" value=\"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\" />",
-      "express": "helmet.contentSecurityPolicy({ directives: { defaultSrc: [\"'self'\"], scriptSrc: [\"'self'\"], objectSrc: [\"'none'\"], baseUri: [\"'self'\"], frameAncestors: [\"'none'\"] } })"
+      "express": "helmet.contentSecurityPolicy({ directives: { defaultSrc: [\"'self'\"], scriptSrc: [\"'self'\"], objectSrc: [\"'none'\"], baseUri: [\"'self'\"], frameAncestors: [\"'none'\"] } })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Content-Security-Policy\nValue: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\nNote: For per-request script nonces, inject a dynamic nonce via a Cloudflare Worker instead of a static Transform Rule."
     }
   },
   "CSP_REPORT_ONLY": {
@@ -22,7 +23,8 @@
       "nginx": "add_header Content-Security-Policy \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\" always;",
       "apache": "Header always set Content-Security-Policy \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\"",
       "iis": "<add name=\"Content-Security-Policy\" value=\"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\" />",
-      "express": "helmet.contentSecurityPolicy({ useDefaults: true, reportOnly: false })"
+      "express": "helmet.contentSecurityPolicy({ useDefaults: true, reportOnly: false })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Content-Security-Policy\nValue: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\n(Remove Content-Security-Policy-Report-Only once verified.)"
     }
   },
   "CSP_UNSAFE_DIRECTIVES": {
@@ -35,7 +37,8 @@
       "nginx": "add_header Content-Security-Policy \"default-src 'self'; script-src 'self' 'nonce-$request_id'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\" always;",
       "apache": "Header always set Content-Security-Policy \"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\"",
       "iis": "<add name=\"Content-Security-Policy\" value=\"default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\" />",
-      "express": "helmet.contentSecurityPolicy({ directives: { defaultSrc: [\"'self'\"], scriptSrc: [\"'self'\", (req, res) => `'nonce-${res.locals.cspNonce}'`], objectSrc: [\"'none'\"], baseUri: [\"'self'\"], frameAncestors: [\"'none'\"] } })"
+      "express": "helmet.contentSecurityPolicy({ directives: { defaultSrc: [\"'self'\"], scriptSrc: [\"'self'\", (req, res) => `'nonce-${res.locals.cspNonce}'`], objectSrc: [\"'none'\"], baseUri: [\"'self'\"], frameAncestors: [\"'none'\"] } })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Content-Security-Policy\nValue: default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';\nNote: Use a Cloudflare Worker if you need per-request 'nonce-...' injection."
     }
   },
   "CSP_INCOMPLETE": {
@@ -48,7 +51,8 @@
       "nginx": "add_header Content-Security-Policy \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';\" always;",
       "apache": "Header always set Content-Security-Policy \"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';\"",
       "iis": "<add name=\"Content-Security-Policy\" value=\"default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';\" />",
-      "express": "helmet.contentSecurityPolicy({ directives: { defaultSrc: [\"'self'\"], objectSrc: [\"'none'\"], baseUri: [\"'self'\"], frameAncestors: [\"'self'\"] } })"
+      "express": "helmet.contentSecurityPolicy({ directives: { defaultSrc: [\"'self'\"], objectSrc: [\"'none'\"], baseUri: [\"'self'\"], frameAncestors: [\"'self'\"] } })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Content-Security-Policy\nValue: default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
     }
   },
   "HSTS_MISSING": {
@@ -61,7 +65,8 @@
       "nginx": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\" always;",
       "apache": "Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"",
       "iis": "<add name=\"Strict-Transport-Security\" value=\"max-age=31536000; includeSubDomains; preload\" />",
-      "express": "helmet.hsts({ maxAge: 31536000, includeSubDomains: true, preload: true })"
+      "express": "helmet.hsts({ maxAge: 31536000, includeSubDomains: true, preload: true })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static) [or SSL/TLS > Edge Certificates > HSTS]:\nHeader name: Strict-Transport-Security\nValue: max-age=31536000; includeSubDomains; preload"
     }
   },
   "HSTS_WEAK": {
@@ -74,7 +79,8 @@
       "nginx": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;",
       "apache": "Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"",
       "iis": "<add name=\"Strict-Transport-Security\" value=\"max-age=31536000; includeSubDomains\" />",
-      "express": "helmet.hsts({ maxAge: 31536000, includeSubDomains: true })"
+      "express": "helmet.hsts({ maxAge: 31536000, includeSubDomains: true })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static) [or SSL/TLS > Edge Certificates > HSTS]:\nHeader name: Strict-Transport-Security\nValue: max-age=31536000; includeSubDomains"
     }
   },
   "HTTPS_REDIRECT_MISSING": {
@@ -87,7 +93,8 @@
       "nginx": "server { listen 80; return 301 https://$host$request_uri; }",
       "apache": "RewriteEngine On\nRewriteCond %{HTTPS} !=on\nRewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R=301,L]",
       "iis": "<rule name=\"Redirect to HTTPS\" stopProcessing=\"true\"><match url=\"(.*)\" /><conditions><add input=\"{HTTPS}\" pattern=\"^OFF$\" /></conditions><action type=\"Redirect\" url=\"https://{HTTP_HOST}/{R:1}\" redirectType=\"Permanent\" /></rule>",
-      "express": "app.use((req, res, next) => req.secure ? next() : res.redirect(301, `https://${req.headers.host}${req.url}`));"
+      "express": "app.use((req, res, next) => req.secure ? next() : res.redirect(301, `https://${req.headers.host}${req.url}`));",
+      "cloudflare": "SSL/TLS > Edge Certificates > Always Use HTTPS: ON\n(Or Redirect Rule: When http.request.full_uri starts with \"http://\" -> Dynamic 301 redirect to concat(\"https://\", http.host, http.request.uri.path))"
     }
   },
   "XFO_MISSING": {
@@ -100,7 +107,8 @@
       "nginx": "add_header X-Frame-Options \"DENY\" always;",
       "apache": "Header always set X-Frame-Options \"DENY\"",
       "iis": "<add name=\"X-Frame-Options\" value=\"DENY\" />",
-      "express": "helmet.frameguard({ action: 'deny' })"
+      "express": "helmet.frameguard({ action: 'deny' })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: X-Frame-Options\nValue: DENY"
     }
   },
   "XFO_OBSOLETE": {
@@ -113,7 +121,8 @@
       "nginx": "add_header X-Frame-Options \"SAMEORIGIN\" always;",
       "apache": "Header always set X-Frame-Options \"SAMEORIGIN\"",
       "iis": "<add name=\"X-Frame-Options\" value=\"SAMEORIGIN\" />",
-      "express": "helmet.frameguard({ action: 'sameorigin' })"
+      "express": "helmet.frameguard({ action: 'sameorigin' })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: X-Frame-Options\nValue: SAMEORIGIN"
     }
   },
   "XCTO_INVALID": {
@@ -126,7 +135,8 @@
       "nginx": "add_header X-Content-Type-Options \"nosniff\" always;",
       "apache": "Header always set X-Content-Type-Options \"nosniff\"",
       "iis": "<add name=\"X-Content-Type-Options\" value=\"nosniff\" />",
-      "express": "helmet.noSniff()"
+      "express": "helmet.noSniff()",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: X-Content-Type-Options\nValue: nosniff"
     }
   },
   "REFERRER_WEAK": {
@@ -139,7 +149,8 @@
       "nginx": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
       "apache": "Header always set Referrer-Policy \"strict-origin-when-cross-origin\"",
       "iis": "<add name=\"Referrer-Policy\" value=\"strict-origin-when-cross-origin\" />",
-      "express": "helmet.referrerPolicy({ policy: 'strict-origin-when-cross-origin' })"
+      "express": "helmet.referrerPolicy({ policy: 'strict-origin-when-cross-origin' })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Referrer-Policy\nValue: strict-origin-when-cross-origin"
     }
   },
   "PERMISSIONS_MISSING": {
@@ -152,7 +163,8 @@
       "nginx": "add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;",
       "apache": "Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"",
       "iis": "<add name=\"Permissions-Policy\" value=\"camera=(), microphone=(), geolocation=()\" />",
-      "express": "app.use((req, res, next) => { res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'); next(); });"
+      "express": "app.use((req, res, next) => { res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'); next(); });",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Permissions-Policy\nValue: camera=(), microphone=(), geolocation=()"
     }
   },
   "COOP_MISSING": {
@@ -165,7 +177,8 @@
       "nginx": "add_header Cross-Origin-Opener-Policy \"same-origin\" always;",
       "apache": "Header always set Cross-Origin-Opener-Policy \"same-origin\"",
       "iis": "<add name=\"Cross-Origin-Opener-Policy\" value=\"same-origin\" />",
-      "express": "helmet.crossOriginOpenerPolicy({ policy: 'same-origin' })"
+      "express": "helmet.crossOriginOpenerPolicy({ policy: 'same-origin' })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Cross-Origin-Opener-Policy\nValue: same-origin"
     }
   },
   "CORP_MISSING": {
@@ -178,7 +191,8 @@
       "nginx": "add_header Cross-Origin-Resource-Policy \"same-origin\" always;",
       "apache": "Header always set Cross-Origin-Resource-Policy \"same-origin\"",
       "iis": "<add name=\"Cross-Origin-Resource-Policy\" value=\"same-origin\" />",
-      "express": "helmet.crossOriginResourcePolicy({ policy: 'same-origin' })"
+      "express": "helmet.crossOriginResourcePolicy({ policy: 'same-origin' })",
+      "cloudflare": "Transform Rule — Modify Response Header (Set static):\nHeader name: Cross-Origin-Resource-Policy\nValue: same-origin"
     }
   }
 }

@@ -13,6 +13,7 @@ const batchRoutes = require('./routes/batches');
 const labelRoutes = require('./routes/labels');
 const datasetRoutes = require('./routes/datasets');
 const modelRoutes = require('./routes/models');
+const monitorRoutes = require('./routes/monitors');
 
 const app = express();
 
@@ -66,6 +67,7 @@ app.use('/api/batches', batchRoutes);
 app.use('/api/labels', labelRoutes);
 app.use('/api/datasets', datasetRoutes);
 app.use('/api/models', modelRoutes);
+app.use('/api/monitors', monitorRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
