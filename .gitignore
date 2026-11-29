@@ -24,6 +24,7 @@ coverage/
 # Logs & Runtime
 logs/
 *.log
+.dev-db/
 npm-debug.log*
 mlruns/
 mlartifacts/
