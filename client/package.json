@@ -10,6 +10,8 @@
     "lint": "eslint src --ext js,jsx"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
     "@tanstack/react-query": "^5.51.23",
     "axios": "^1.7.2",
     "lucide-react": "^0.424.0",
