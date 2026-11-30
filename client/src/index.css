@@ -2,8 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-emerald-500/20 text-emerald-900 dark:text-emerald-200;
+  }
+}
+
+@layer components {
+  .hg-card {
+    @apply bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-card transition-colors duration-200;
+  }
+
+  .hg-card-hover {
+    @apply hg-card hover:border-emerald-400/70 dark:hover:border-emerald-500/60 hover:shadow-md transition-all duration-200;
+  }
+
+  .hg-input {
+    @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/70 focus:border-emerald-500 transition;
+  }
+
+  .hg-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 dark:from-emerald-600 dark:to-teal-600 text-white font-semibold text-sm px-5 py-2.5 shadow-sm hover:from-slate-800 hover:to-slate-700 dark:hover:from-emerald-500 dark:hover:to-teal-500 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition-all;
+  }
+
+  .hg-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.99] disabled:opacity-50 transition-all;
+  }
+
+  .hg-hero-surface {
+    background-image:
+      radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.10) 0px, transparent 52%),
+      radial-gradient(at 10% 90%, rgba(20, 184, 166, 0.08) 0px, transparent 48%);
+  }
+
+  html.dark .hg-hero-surface {
+    background-image:
+      radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.16) 0px, transparent 52%),
+      radial-gradient(at 10% 90%, rgba(14, 165, 233, 0.10) 0px, transparent 48%);
+  }
 }
 
 /* Dark-mode safety-net rules */
@@ -11,13 +57,23 @@ html.dark {
   color-scheme: dark;
 }
 
-html.dark body {
-  background-color: #020617;
-  color: #f1f5f9;
-}
-
 html.dark input,
 html.dark select,
 html.dark textarea {
   color-scheme: dark;
+}
+
+/* Subtle custom scrollbars for code/tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
 }

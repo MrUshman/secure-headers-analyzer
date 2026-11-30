@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { Download, AlertCircle, ArrowLeft, Info } from 'lucide-react';
+import { Download, AlertCircle, ArrowLeft, Info, Wrench } from 'lucide-react';
 import { useScanPolling } from '../hooks/useScanPolling';
 import { downloadBlob } from '../api/endpoints';
 import ProgressSteps from '../components/ProgressSteps';
@@ -25,12 +25,16 @@ export default function ScanResult() {
   const { data: scan, isLoading, isError, error } = useScanPolling(id);
 
   if (isLoading) {
-    return <div className="p-8 text-center text-slate-600">Loading scan {id}...</div>;
+    return (
+      <div className="hg-card p-10 text-center text-sm text-slate-500 dark:text-slate-400 animate-pulse">
+        Loading scan {id}...
+      </div>
+    );
   }
 
   if (isError) {
     return (
-      <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-red-800">
+      <div className="bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl p-6 text-red-800 dark:text-red-200 text-sm">
         {error?.response?.data?.error || 'Could not load scan result.'}
       </div>
     );
@@ -41,11 +45,13 @@ export default function ScanResult() {
   if (scan.status === 'queued' || scan.status === 'running') {
     return (
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold text-slate-900">Scanning {scan.url}</h1>
-            <p className="text-sm text-slate-500">Polling every second until analysis completes...</p>
-          </div>
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white break-all">
+            Scanning {scan.url}
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Polling every second until header inspection completes...
+          </p>
         </div>
         <ProgressSteps currentStep={scan.progressStep || scan.status} />
       </div>
@@ -54,13 +60,16 @@ export default function ScanResult() {
 
   if (scan.status === 'failed') {
     return (
-      <div className="bg-white rounded-xl border border-red-200 p-6 space-y-4">
-        <div className="flex items-center gap-2 text-red-700 font-bold text-lg">
+      <div className="hg-card border-red-200 dark:border-red-900 p-6 space-y-4">
+        <div className="flex items-center gap-2 text-red-700 dark:text-red-400 font-bold text-lg">
           <AlertCircle className="w-5 h-5" />
           Scan Failed
         </div>
-        <p className="text-sm text-slate-700">{scan.error || 'Unknown scanning error'}</p>
-        <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 underline">
+        <p className="text-sm text-slate-700 dark:text-slate-300">{scan.error || 'Unknown scanning error'}</p>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+        >
           <ArrowLeft className="w-4 h-4" /> Scan another URL
         </Link>
       </div>
@@ -71,41 +80,50 @@ export default function ScanResult() {
   const headerScores = scan.headerScores || {};
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <Link to="/" className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 mb-1">
+    <div className="space-y-7">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="min-w-0">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 mb-1.5"
+          >
             <ArrowLeft className="w-3.5 h-3.5" /> New Scan
           </Link>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 break-all">{scan.url}</h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Rules: {scan.rulesVersion} · Consistency:{' '}
-            {typeof scan.consistency === 'number' ? `${Math.round(scan.consistency * 100)}%` : 'N/A'} ·{' '}
-            {new Date(scan.createdAt).toLocaleString()}
-          </p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white break-all tracking-tight">
+            {scan.url}
+          </h1>
+          <div className="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-500 dark:text-slate-400">
+            <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">
+              {scan.rulesVersion}
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">
+              Consistency: {typeof scan.consistency === 'number' ? `${Math.round(scan.consistency * 100)}%` : 'N/A'}
+            </span>
+            <span>{new Date(scan.createdAt).toLocaleString()}</span>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => downloadBlob(`/scans/${scan.id}/report.pdf`, `headerguard-${scan.id}.pdf`)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-emerald-700"
+            className="hg-btn-primary text-xs px-4 py-2"
           >
-            <Download className="w-4 h-4" /> Download PDF
+            <Download className="w-4 h-4" /> PDF Report
           </button>
           <button
             type="button"
             onClick={() => downloadBlob(`/scans/${scan.id}/report.json`, `headerguard-${scan.id}.json`)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="hg-btn-secondary text-xs px-4 py-2"
           >
-            <Download className="w-4 h-4" /> Export JSON
+            <Download className="w-4 h-4" /> JSON
           </button>
           <button
             type="button"
             onClick={() => downloadBlob(`/scans/${scan.id}/fix-all`, `headerguard-fix-all-${scan.id}.json`)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition"
           >
-            <Download className="w-4 h-4" /> Fix-All Config
+            <Wrench className="w-3.5 h-3.5" /> Fix-All Config
           </button>
         </div>
       </div>
@@ -121,11 +139,13 @@ export default function ScanResult() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <ScoreGauge score={scan.score} riskIndex={scan.riskIndex} riskClass={scan.riskClass} />
 
-        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
-          <h3 className="font-bold text-slate-900 dark:text-slate-100">Summary & Model Predictions</h3>
+        <div className="lg:col-span-2 hg-card p-5 sm:p-6 space-y-4">
+          <h3 className="font-bold text-slate-900 dark:text-white text-base">
+            Summary & Model Predictions
+          </h3>
 
           {scan.overrideReasons?.length > 0 && (
-            <div className="p-3 rounded-lg bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800 text-xs text-orange-900 dark:text-orange-200">
+            <div className="p-3.5 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800 text-xs text-orange-900 dark:text-orange-200">
               <strong>Critical Override Applied:</strong> {scan.overrideReasons.join(' ')}
             </div>
           )}
@@ -134,11 +154,15 @@ export default function ScanResult() {
             {(scan.predictions || []).map((pred) => (
               <div
                 key={pred.modelName}
-                className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex items-center justify-between"
+                className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/50 flex items-center justify-between gap-2"
               >
                 <div>
-                  <div className="text-xs font-bold uppercase text-slate-700 dark:text-slate-200">{pred.modelName}</div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">{pred.modelVersion}</div>
+                  <div className="text-xs font-bold uppercase text-slate-800 dark:text-slate-100">
+                    {pred.modelName}
+                  </div>
+                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    {pred.modelVersion}
+                  </div>
                 </div>
                 <RiskBadge riskClass={pred.predictedClass} />
               </div>
@@ -147,12 +171,12 @@ export default function ScanResult() {
 
           {scan.redirectChain?.length > 0 && (
             <div>
-              <h4 className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1.5">
+              <h4 className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-2">
                 Redirect Chain ({scan.redirectChain.length})
               </h4>
-              <ul className="text-xs font-mono text-slate-600 dark:text-slate-300 space-y-1">
+              <ul className="text-xs font-mono text-slate-600 dark:text-slate-300 space-y-1 bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                 {scan.redirectChain.map((hop, idx) => (
-                  <li key={idx}>
+                  <li key={idx} className="break-all">
                     [{hop.statusCode}] {hop.from} → {hop.to}
                   </li>
                 ))}
@@ -163,8 +187,8 @@ export default function ScanResult() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Per-Header Inspection</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Per-Header Inspection</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {HEADER_CARDS.map((card) => {
             const rawVal = card.rawKey
               ? headers[card.rawKey]
@@ -182,7 +206,7 @@ export default function ScanResult() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
           Ranked Findings & Copy-Paste Fixes ({scan.findings?.length || 0})
         </h2>
         <FindingList findings={scan.findings} />

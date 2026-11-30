@@ -27,9 +27,9 @@ export default function Login() {
   return (
     <div className="py-8 space-y-4">
       <AuthForm mode="login" onSubmit={handleSubmit} error={error} loading={loading} />
-      <p className="text-center text-sm text-slate-600">
+      <p className="text-center text-sm text-slate-600 dark:text-slate-400">
         Need an account?{' '}
-        <Link to="/register" className="font-semibold text-slate-900 underline">
+        <Link to="/register" className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">
           Register
         </Link>
       </p>

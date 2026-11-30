@@ -16,7 +16,7 @@ const WEIGHTS = [
 export default function About() {
   return (
     <div className="space-y-8">
-      <section className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+      <section className="hg-card hg-hero-surface p-6 sm:p-8 space-y-3">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
           <ShieldCheck className="w-4 h-4" /> Methodology & Scoring
         </div>
@@ -54,7 +54,7 @@ export default function About() {
         </p>
       </section>
 
-      <section className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <section className="hg-card p-6 space-y-4">
         <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
           RBSA Control Weights
         </h2>
@@ -80,7 +80,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+      <section className="hg-card p-6 space-y-4">
         <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
           Letter Grade Bands (0–100 Cap)
         </h2>

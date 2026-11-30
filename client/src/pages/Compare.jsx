@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { GitCompare } from 'lucide-react';
 import { scanApi } from '../api/endpoints';
 import DiffView from '../components/DiffView';
 
@@ -35,21 +36,23 @@ export default function Compare() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Compare Scans</h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">Inspect score deltas and added/removed/changed headers over time.</p>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          Compare Scans
+        </h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          Inspect score deltas and added, removed, or modified security headers over time.
+        </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 grid grid-cols-1 md:grid-cols-3 gap-3 items-end"
+        className="hg-card p-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-end"
       >
         <div>
-          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Baseline Scan (A)</label>
-          <select
-            value={scanA}
-            onChange={(e) => setScanA(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
-          >
+          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+            Baseline Scan (A)
+          </label>
+          <select value={scanA} onChange={(e) => setScanA(e.target.value)} className="hg-input">
             <option value="">Select scan A...</option>
             {options.map((s) => (
               <option key={s.id} value={s.id}>
@@ -60,12 +63,10 @@ export default function Compare() {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target Scan (B)</label>
-          <select
-            value={scanB}
-            onChange={(e) => setScanB(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
-          >
+          <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+            Target Scan (B)
+          </label>
+          <select value={scanB} onChange={(e) => setScanB(e.target.value)} className="hg-input">
             <option value="">Select scan B...</option>
             {options.map((s) => (
               <option key={s.id} value={s.id}>
@@ -75,18 +76,18 @@ export default function Compare() {
           </select>
         </div>
 
-        <button
-          type="submit"
-          disabled={!scanA || !scanB}
-          className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold disabled:opacity-40"
-        >
-          Compare
+        <button type="submit" disabled={!scanA || !scanB} className="hg-btn-primary">
+          <GitCompare className="w-4 h-4" /> Compare
         </button>
       </form>
 
-      {compareQuery.isLoading && <div className="text-sm text-slate-500">Comparing scans...</div>}
+      {compareQuery.isLoading && (
+        <div className="hg-card p-8 text-center text-sm text-slate-500 dark:text-slate-400 animate-pulse">
+          Comparing scans...
+        </div>
+      )}
       {compareQuery.isError && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+        <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {compareQuery.error?.response?.data?.error || 'Failed to compare scans.'}
         </div>
       )}

@@ -3,7 +3,12 @@ export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
-    extend: {}
+    extend: {
+      boxShadow: {
+        glow: '0 0 32px -8px rgba(16, 185, 129, 0.28)',
+        card: '0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04)'
+      }
+    }
   },
   plugins: []
 };

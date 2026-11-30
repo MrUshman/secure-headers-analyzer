@@ -142,20 +142,20 @@ export default function Learn() {
           </p>
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <div className="relative w-full sm:w-80">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search headers or threats (e.g. XSS)..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
+            className="hg-input pl-10"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="hg-card p-8 text-center text-sm text-slate-500 dark:text-slate-400">
           No header guides match &quot;{query}&quot;.
         </div>
       ) : (
@@ -164,7 +164,7 @@ export default function Learn() {
             <Link
               key={item.slug}
               to={`/learn/${item.slug}`}
-              className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-emerald-500 dark:hover:border-emerald-500 transition flex flex-col justify-between gap-3"
+              className="hg-card-hover p-5 flex flex-col justify-between gap-3 group"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">

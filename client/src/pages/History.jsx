@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { GitCompare, Search } from 'lucide-react';
 import { scanApi } from '../api/endpoints';
 import DataTable from '../components/DataTable';
 import RiskBadge from '../components/RiskBadge';
@@ -45,6 +46,7 @@ export default function History() {
           type="checkbox"
           checked={selectedIds.includes(row.id)}
           onChange={() => toggleSelect(row.id)}
+          className="rounded border-slate-300 dark:border-slate-700 text-emerald-600 focus:ring-emerald-500"
         />
       )
     },
@@ -52,12 +54,23 @@ export default function History() {
       key: 'url',
       label: 'Target URL',
       render: (row) => (
-        <Link to={`/scans/${row.id}`} className="font-medium text-slate-900 dark:text-slate-100 hover:underline">
+        <Link
+          to={`/scans/${row.id}`}
+          className="font-semibold text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline"
+        >
           {row.url}
         </Link>
       )
     },
-    { key: 'status', label: 'Status' },
+    {
+      key: 'status',
+      label: 'Status',
+      render: (row) => (
+        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium capitalize">
+          {row.status}
+        </span>
+      )
+    },
     {
       key: 'score',
       label: 'Score',
@@ -70,7 +83,7 @@ export default function History() {
         if (typeof row.score !== 'number') return '-';
         const g = getLetterGrade(row.score);
         return (
-          <span className={`inline-flex items-center px-2 py-0.5 rounded border text-xs font-bold ${g.badgeClass}`}>
+          <span className={`inline-flex items-center px-2 py-0.5 rounded-md border text-xs font-bold ${g.badgeClass}`}>
             {g.grade}
           </span>
         );
@@ -90,32 +103,40 @@ export default function History() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Scan History</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">Filter past scans or select two scans to compare.</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            Scan History
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Filter past scans or select any two scans to compare header changes.
+          </p>
         </div>
         <button
           onClick={handleCompare}
           disabled={selectedIds.length !== 2}
-          className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold disabled:opacity-40"
+          className="hg-btn-primary text-xs sm:text-sm"
         >
+          <GitCompare className="w-4 h-4" />
           Compare Selected ({selectedIds.length}/2)
         </button>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 flex flex-wrap gap-3">
-        <input
-          type="text"
-          value={originFilter}
-          onChange={(e) => setOriginFilter(e.target.value)}
-          placeholder="Search by domain..."
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm flex-1 min-w-[200px]"
-        />
+      <div className="hg-card p-4 flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={originFilter}
+            onChange={(e) => setOriginFilter(e.target.value)}
+            placeholder="Search by domain..."
+            className="hg-input pl-10"
+          />
+        </div>
         <select
           value={riskClass}
           onChange={(e) => setRiskClass(e.target.value)}
-          className="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
+          className="hg-input sm:w-52"
         >
           <option value="">All Risk Levels</option>
           <option value="low">Low</option>
@@ -128,9 +149,11 @@ export default function History() {
       {data?.items?.length > 1 && <TrendChart scans={data.items} />}
 
       {isLoading ? (
-        <div className="p-8 text-center text-slate-500">Loading history...</div>
+        <div className="hg-card p-10 text-center text-sm text-slate-500 dark:text-slate-400 animate-pulse">
+          Loading history...
+        </div>
       ) : isError ? (
-        <div className="p-6 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
+        <div className="p-6 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl text-red-700 dark:text-red-300 text-sm">
           Failed to load scan history.
         </div>
       ) : (

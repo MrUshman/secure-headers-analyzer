@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ShieldCheck } from 'lucide-react';
 
 export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
   const [name, setName] = useState('');
@@ -15,66 +16,75 @@ export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4 max-w-md mx-auto"
-    >
-      <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-        {mode === 'register' ? 'Create HeaderGuard Account' : 'Sign In to HeaderGuard'}
-      </h1>
+    <form onSubmit={handleSubmit} className="hg-card p-6 sm:p-8 space-y-5 max-w-md mx-auto">
+      <div className="flex items-center gap-3">
+        <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <ShieldCheck className="w-5 h-5" />
+        </span>
+        <div>
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+            {mode === 'register' ? 'Create Account' : 'Sign In'}
+          </h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Access history, monitoring, and research tools
+          </p>
+        </div>
+      </div>
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
+        <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
       {mode === 'register' && (
         <div>
-          <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            Full Name
+          </label>
           <input
             type="text"
             required
             minLength={2}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+            className="hg-input"
             placeholder="Alex Researcher"
           />
         </div>
       )}
 
       <div>
-        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
+        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+          Email Address
+        </label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+          className="hg-input"
           placeholder="you@example.com"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
+        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+          Password
+        </label>
         <input
           type="password"
           required
           minLength={mode === 'register' ? 8 : 1}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+          className="hg-input"
           placeholder="••••••••"
         />
       </div>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full py-2.5 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold hover:bg-slate-800 dark:hover:bg-emerald-700 disabled:opacity-50"
-      >
-        {loading ? 'Please wait...' : mode === 'register' ? 'Register' : 'Login'}
+      <button type="submit" disabled={loading} className="w-full hg-btn-primary py-2.5">
+        {loading ? 'Please wait...' : mode === 'register' ? 'Create Account' : 'Sign In'}
       </button>
     </form>
   );
