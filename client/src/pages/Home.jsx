@@ -8,8 +8,7 @@ import {
   AlertTriangle,
   Globe,
   SlidersHorizontal,
-  ChevronRight,
-  Sparkles
+  ChevronRight
 } from 'lucide-react';
 import { scanApi } from '../api/endpoints';
 import RiskBadge from '../components/RiskBadge';
@@ -111,27 +110,26 @@ export default function Home() {
   };
 
   return (
-    <div className="space-y-8">
-      <section className="hg-card hg-hero-surface p-6 sm:p-10 shadow-sm relative overflow-hidden">
-        <div className="max-w-3xl relative">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 text-xs font-semibold mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> H-HSHAF Security Header Analyzer
+    <div className="space-y-7">
+      <section className="hg-card p-6 sm:p-8">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 text-xs font-semibold mb-3">
+            <Shield className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            HTTP Response Header Security Audit
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
-            Audit HTTP Security Headers with{' '}
-            <span className="bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-300 bg-clip-text text-transparent">
-              Evidence & Exact Fixes
-            </span>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Inspect HTTP Security Headers &amp; Generate Server Fixes
           </h1>
-          <p className="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Safely inspect response headers with SSRF protection, get a 0–100 score and MDN-aligned
-            letter grade, and export copy-paste fixes for Nginx, Apache, IIS, Express, and Cloudflare.
+          <p className="mt-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Scan a public HTTP/HTTPS target using our SSRF-guarded worker, get a 0–100 RBSA score
+            and letter grade, and export copy-paste configurations for Nginx, Apache, IIS, Express,
+            and Cloudflare.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-7 space-y-4 max-w-3xl relative">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4 max-w-3xl">
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300 flex items-center gap-2.5">
+            <div className="p-3.5 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-sm text-red-800 dark:text-red-300 flex items-center gap-2.5">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -139,22 +137,21 @@ export default function Home() {
 
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Globe className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Globe className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="url"
                 required
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://example.com"
-                className="hg-input pl-10 py-3 shadow-sm"
+                className="hg-input pl-10 py-3"
               />
             </div>
             <button
               type="submit"
               disabled={scanMutation.isPending}
-              className="hg-btn-primary py-3 px-6 shadow-glow whitespace-nowrap"
+              className="hg-btn-primary py-3 px-6 whitespace-nowrap"
             >
-              <Shield className="w-4 h-4" />
               {scanMutation.isPending ? 'Queuing Scan...' : 'Scan Headers'}
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -166,7 +163,7 @@ export default function Home() {
                 type="checkbox"
                 checked={authorized}
                 onChange={(e) => setAuthorized(e.target.checked)}
-                className="mt-0.5 rounded border-slate-300 dark:border-slate-700 text-emerald-600 focus:ring-emerald-500"
+                className="mt-0.5 rounded border-slate-400 dark:border-slate-600 text-emerald-600 focus:ring-emerald-500"
               />
               <span>
                 I confirm that <strong>I am authorized to scan this site</strong> (passive HTTP
@@ -177,7 +174,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowAdvanced((s) => !s)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-emerald-400 shrink-0 self-start sm:self-auto"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {showAdvanced ? 'Hide options' : 'Advanced options'}
@@ -185,7 +182,7 @@ export default function Home() {
           </div>
 
           {showAdvanced && (
-            <div className="p-4 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700 dark:text-slate-300">
+            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-800 dark:text-slate-200">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -225,16 +222,16 @@ export default function Home() {
 
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 hg-card p-5 sm:p-6">
-          <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2">
-              <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+              <Lock className="w-4 h-4 text-slate-700 dark:text-emerald-400" />
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                 Evaluated Security Headers
               </h2>
             </div>
             <Link
               to="/learn"
-              className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="text-xs font-semibold text-slate-700 dark:text-emerald-400 hover:underline"
             >
               All 9 guides →
             </Link>
@@ -244,13 +241,13 @@ export default function Home() {
               <Link
                 key={h.name}
                 to={`/learn/${h.slug}`}
-                className="group p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 hover:border-emerald-400 dark:hover:border-emerald-500/70 transition"
+                className="group p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 hover:border-slate-500 dark:hover:border-slate-500 hover:bg-white dark:hover:bg-slate-800 transition"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition">
+                  <span className="font-semibold text-xs text-slate-900 dark:text-slate-100">
                     {h.name}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-[11px] font-mono font-semibold text-slate-700 dark:text-slate-300">
                     {h.weight}
                   </span>
                 </div>
@@ -264,19 +261,21 @@ export default function Home() {
         </div>
 
         <div className="hg-card p-5 sm:p-6 flex flex-col">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Recent Scans</h2>
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+            Recent Scans
+          </h2>
           {recentQuery.isLoading ? (
             <div className="space-y-3">
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-16 rounded-xl bg-slate-100 dark:bg-slate-800 animate-pulse"
+                  className="h-16 rounded-lg bg-slate-200 dark:bg-slate-800 animate-pulse"
                 />
               ))}
             </div>
           ) : (recentQuery.data?.items || []).length === 0 ? (
-            <div className="flex-1 flex items-center justify-center p-6 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500 dark:text-slate-400">
-              No completed scans yet. Start your first scan above!
+            <div className="flex-1 flex items-center justify-center p-6 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-600 dark:text-slate-400">
+              No completed scans yet. Start your first scan above.
             </div>
           ) : (
             <ul className="space-y-2.5">
@@ -284,16 +283,16 @@ export default function Home() {
                 <li key={item.id}>
                   <Link
                     to={`/scans/${item.id}`}
-                    className="group block p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 hover:border-emerald-400 dark:hover:border-emerald-500/70 transition"
+                    className="group block p-3.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 hover:border-slate-500 dark:hover:border-slate-500 hover:bg-white dark:hover:bg-slate-800 transition"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="text-sm font-medium text-slate-900 dark:text-slate-100 truncate">
                         {item.url}
                       </div>
-                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-500 shrink-0 transition" />
+                      <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-slate-900 dark:group-hover:text-emerald-400 shrink-0 transition" />
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                         {typeof item.score === 'number' && (
                           <span
                             className={`px-1.5 py-0.5 rounded border text-[11px] font-bold ${

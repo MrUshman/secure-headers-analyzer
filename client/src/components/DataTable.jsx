@@ -10,13 +10,13 @@ export default function DataTable({ columns, rows, emptyMessage = 'No records fo
   return (
     <div className="hg-card overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-          <thead className="bg-slate-50/90 dark:bg-slate-800/70">
+        <table className="min-w-full divide-y divide-slate-300 dark:divide-slate-800 text-sm">
+          <thead className="bg-slate-100 dark:bg-slate-800/70 border-b border-slate-300 dark:border-slate-700">
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap"
+                  className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap"
                 >
                   {col.label}
                 </th>

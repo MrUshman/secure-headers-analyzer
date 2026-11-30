@@ -24,12 +24,12 @@ export default function ProgressSteps({ currentStep = 'queued' }) {
           return (
             <div
               key={step.key}
-              className={`flex items-center gap-3 p-3.5 rounded-xl border transition-all ${
+              className={`flex items-center gap-3 p-3.5 rounded-lg border transition-all ${
                 done
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300'
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-300'
                   : active
-                    ? 'bg-blue-50 border-blue-200 text-blue-800 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-300 shadow-sm'
-                    : 'bg-slate-50 border-slate-200 text-slate-500 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-400'
+                    ? 'bg-blue-50 border-blue-300 text-blue-800 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-300 shadow-sm'
+                    : 'bg-slate-50 border-slate-300 text-slate-600 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-400'
               }`}
             >
               {done ? (

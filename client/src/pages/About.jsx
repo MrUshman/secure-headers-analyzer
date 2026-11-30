@@ -16,8 +16,8 @@ const WEIGHTS = [
 export default function About() {
   return (
     <div className="space-y-8">
-      <section className="hg-card hg-hero-surface p-6 sm:p-8 space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+      <section className="hg-card p-6 sm:p-8 space-y-3">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
           <ShieldCheck className="w-4 h-4" /> Methodology & Scoring
         </div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
@@ -59,9 +59,9 @@ export default function About() {
           RBSA Control Weights
         </h2>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+          <table className="min-w-full divide-y divide-slate-300 dark:divide-slate-800 text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase text-slate-500 dark:text-slate-400">
+              <tr className="text-left text-xs uppercase text-slate-600 dark:text-slate-400 border-b border-slate-300 dark:border-slate-700">
                 <th className="py-2 pr-4">Control</th>
                 <th className="py-2 pr-4">Weight</th>
                 <th className="py-2">Quality (q) Rubric</th>
@@ -72,7 +72,7 @@ export default function About() {
                 <tr key={w.name}>
                   <td className="py-2.5 pr-4 font-semibold text-slate-900 dark:text-slate-100">{w.name}</td>
                   <td className="py-2.5 pr-4 font-mono text-emerald-700 dark:text-emerald-400">{w.weight}%</td>
-                  <td className="py-2.5 text-slate-600 dark:text-slate-300 text-xs">{w.rule}</td>
+                  <td className="py-2.5 text-slate-700 dark:text-slate-300 text-xs">{w.rule}</td>
                 </tr>
               ))}
             </tbody>
@@ -88,7 +88,7 @@ export default function About() {
           {GRADE_BANDS.map((b) => (
             <div
               key={b.grade}
-              className="p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-center"
+              className="p-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-center"
             >
               <div className="text-lg font-extrabold text-slate-900 dark:text-slate-100">{b.grade}</div>
               <div className="text-xs font-mono text-slate-600 dark:text-slate-300">

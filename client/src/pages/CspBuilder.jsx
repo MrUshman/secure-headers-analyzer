@@ -124,7 +124,7 @@ export default function CspBuilder() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-2">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold mb-2">
           <Shield className="w-3.5 h-3.5" /> Interactive Policy Composer
         </div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
@@ -202,7 +202,7 @@ export default function CspBuilder() {
           ))}
         </div>
 
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+        <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 space-y-3">
           <div className="flex flex-wrap gap-4 text-xs text-slate-700 dark:text-slate-200">
             <label className="flex items-center gap-2">
               <input
@@ -256,7 +256,7 @@ export default function CspBuilder() {
               <button
                 type="button"
                 onClick={() => setNonce(generateBrowserNonce())}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 dark:border-slate-600 hover:bg-white dark:hover:bg-slate-700"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700"
               >
                 <RefreshCw className="w-3 h-3" /> New Sample Nonce
               </button>
@@ -265,9 +265,9 @@ export default function CspBuilder() {
         </div>
 
         {warnings.length > 0 && (
-          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 space-y-1.5">
+          <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 space-y-1.5">
             {warnings.map((w, i) => (
-              <div key={i} className="flex items-start gap-2 text-xs text-amber-900 dark:text-amber-200">
+              <div key={i} className="flex items-start gap-2 text-xs text-amber-950 dark:text-amber-200">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{w}</span>
               </div>
@@ -275,7 +275,7 @@ export default function CspBuilder() {
           </div>
         )}
 
-        <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 text-slate-100">
+        <div className="rounded-lg overflow-hidden border border-slate-300 dark:border-slate-700 bg-slate-950 text-slate-100">
           <div className="flex items-center justify-between px-4 py-2.5 bg-slate-800 border-b border-slate-700">
             <span className="text-xs font-semibold text-emerald-400">Generated HTTP Header</span>
             <button

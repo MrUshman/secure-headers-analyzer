@@ -16,22 +16,22 @@ export default function Layout({ children }) {
   };
 
   const navClass = ({ isActive }) =>
-    `px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap transition-all ${
+    `px-3 py-1.5 rounded-md text-xs xl:text-sm font-medium whitespace-nowrap transition ${
       isActive
-        ? 'bg-slate-900 text-white shadow-sm dark:bg-emerald-600 dark:text-white'
-        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white'
+        ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white'
+        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
     }`;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md">
+    <div className="min-h-screen flex flex-col bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
+      <header className="sticky top-0 z-30 border-b border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <Link to="/" className="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white text-base sm:text-lg shrink-0">
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm">
-              <ShieldCheck className="w-5 h-5" />
+            <span className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4" />
             </span>
             <span className="tracking-tight">HeaderGuard</span>
-            <span className="hidden sm:inline-flex text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+            <span className="hidden sm:inline-flex text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
               H-HSHAF
             </span>
           </Link>
@@ -82,29 +82,29 @@ export default function Layout({ children }) {
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
             {user ? (
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
-                <span className="text-xs font-medium text-slate-600 dark:text-slate-300 max-w-[140px] truncate">
+              <div className="flex items-center gap-2 pl-2.5 border-l border-slate-300 dark:border-slate-700">
+                <span className="text-xs font-medium text-slate-700 dark:text-slate-300 max-w-[140px] truncate">
                   {user.name}
                 </span>
-                <span className="uppercase text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                <span className="uppercase text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
                   {user.role}
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition"
                 >
                   <LogOut className="w-3.5 h-3.5" /> Logout
                 </button>
               </div>
             ) : (
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+              <div className="flex items-center gap-2 pl-2.5 border-l border-slate-300 dark:border-slate-700">
                 <Link
                   to="/login"
-                  className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                  className="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 >
                   Login
                 </Link>
-                <Link to="/register" className="hg-btn-primary text-xs px-3.5 py-1.5 rounded-lg">
+                <Link to="/register" className="hg-btn-primary text-xs px-3.5 py-1.5">
                   Register
                 </Link>
               </div>
@@ -114,7 +114,7 @@ export default function Layout({ children }) {
           <div className="flex lg:hidden items-center gap-2">
             <ThemeToggle />
             <button
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="p-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               onClick={() => setOpen((o) => !o)}
               aria-label="Toggle menu"
             >
@@ -124,7 +124,7 @@ export default function Layout({ children }) {
         </div>
 
         {open && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md space-y-3">
+          <div className="lg:hidden border-t border-slate-300 dark:border-slate-800 px-4 py-4 bg-white dark:bg-slate-900 space-y-3">
             <div className="grid grid-cols-2 gap-1.5">
               <NavLink to="/" className={navClass} onClick={() => setOpen(false)} end>
                 Scan
@@ -168,15 +168,15 @@ export default function Layout({ children }) {
               )}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="pt-3 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between">
               {user ? (
                 <>
-                  <span className="text-xs text-slate-600 dark:text-slate-300">
-                    {user.name} <strong className="uppercase text-emerald-600 dark:text-emerald-400">({user.role})</strong>
+                  <span className="text-xs text-slate-700 dark:text-slate-300">
+                    {user.name} <strong className="uppercase text-emerald-700 dark:text-emerald-400">({user.role})</strong>
                   </span>
                   <button
                     onClick={handleLogout}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800"
                   >
                     <LogOut className="w-3.5 h-3.5" /> Logout
                   </button>
@@ -208,20 +208,20 @@ export default function Layout({ children }) {
         {children}
       </main>
 
-      <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 py-5 text-xs text-slate-500 dark:text-slate-400">
+      <footer className="border-t border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 text-xs text-slate-600 dark:text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <span>
             HeaderGuard (H-HSHAF) — Passive HTTP Security Header Analyzer. Scores do not replace a
             full application security test.
           </span>
           <div className="flex items-center gap-4 font-medium">
-            <Link to="/learn" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+            <Link to="/learn" className="hover:text-slate-900 dark:hover:text-emerald-400">
               Learn Hub
             </Link>
-            <Link to="/csp-builder" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+            <Link to="/csp-builder" className="hover:text-slate-900 dark:hover:text-emerald-400">
               CSP Builder
             </Link>
-            <Link to="/about" className="hover:text-emerald-600 dark:hover:text-emerald-400">
+            <Link to="/about" className="hover:text-slate-900 dark:hover:text-emerald-400">
               Methodology
             </Link>
           </div>

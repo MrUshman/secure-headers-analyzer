@@ -18,7 +18,7 @@ export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
   return (
     <form onSubmit={handleSubmit} className="hg-card p-6 sm:p-8 space-y-5 max-w-md mx-auto">
       <div className="flex items-center gap-3">
-        <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+        <span className="w-10 h-10 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white flex items-center justify-center shrink-0">
           <ShieldCheck className="w-5 h-5" />
         </span>
         <div>
@@ -32,7 +32,7 @@ export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
+        <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}

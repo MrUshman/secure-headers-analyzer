@@ -10,7 +10,7 @@
 
   body {
     font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200;
+    @apply bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-150;
   }
 
   code, pre, .font-mono {
@@ -18,45 +18,32 @@
   }
 
   ::selection {
-    @apply bg-emerald-500/20 text-emerald-900 dark:text-emerald-200;
+    @apply bg-emerald-600/20 text-slate-950 dark:text-emerald-200;
   }
 }
 
 @layer components {
   .hg-card {
-    @apply bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-card transition-colors duration-200;
+    @apply bg-white dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-slate-700/90 shadow-sm transition-colors duration-150;
   }
 
   .hg-card-hover {
-    @apply hg-card hover:border-emerald-400/70 dark:hover:border-emerald-500/60 hover:shadow-md transition-all duration-200;
+    @apply hg-card hover:border-slate-500 dark:hover:border-slate-500 hover:shadow transition-all duration-150;
   }
 
   .hg-input {
-    @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/70 focus:border-emerald-500 transition;
+    @apply w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 px-3.5 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:focus:ring-emerald-500/40 focus:border-slate-600 dark:focus:border-emerald-500 transition;
   }
 
   .hg-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 dark:from-emerald-600 dark:to-teal-600 text-white font-semibold text-sm px-5 py-2.5 shadow-sm hover:from-slate-800 hover:to-slate-700 dark:hover:from-emerald-500 dark:hover:to-teal-500 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition-all;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-semibold text-sm px-4 py-2.5 shadow-sm active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none transition;
   }
 
   .hg-btn-secondary {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.99] disabled:opacity-50 transition-all;
-  }
-
-  .hg-hero-surface {
-    background-image:
-      radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.10) 0px, transparent 52%),
-      radial-gradient(at 10% 90%, rgba(20, 184, 166, 0.08) 0px, transparent 48%);
-  }
-
-  html.dark .hg-hero-surface {
-    background-image:
-      radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.16) 0px, transparent 52%),
-      radial-gradient(at 10% 90%, rgba(14, 165, 233, 0.10) 0px, transparent 48%);
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-semibold text-xs sm:text-sm px-3.5 py-2 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-400 dark:hover:border-slate-600 active:scale-[0.99] disabled:opacity-50 transition;
   }
 }
 
-/* Dark-mode safety-net rules */
 html.dark {
   color-scheme: dark;
 }
@@ -67,7 +54,6 @@ html.dark textarea {
   color-scheme: dark;
 }
 
-/* Subtle custom scrollbars for code/tables */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;

@@ -66,7 +66,7 @@ export default function History() {
       key: 'status',
       label: 'Status',
       render: (row) => (
-        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium capitalize">
+        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-medium capitalize">
           {row.status}
         </span>
       )
@@ -153,7 +153,7 @@ export default function History() {
           Loading history...
         </div>
       ) : isError ? (
-        <div className="p-6 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl text-red-700 dark:text-red-300 text-sm">
+        <div className="p-6 bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300 text-sm">
           Failed to load scan history.
         </div>
       ) : (

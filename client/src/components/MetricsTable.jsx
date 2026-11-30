@@ -1,22 +1,22 @@
 export default function MetricsTable({ runs = [] }) {
   if (runs.length === 0) {
     return (
-      <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 text-sm text-slate-500 dark:text-slate-400">
+      <div className="hg-card p-6 text-sm text-slate-500 dark:text-slate-400">
         No measured model evaluation runs recorded yet. Train models in the ML service first.
       </div>
     );
   }
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-x-auto">
-      <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-        <thead className="bg-slate-50 dark:bg-slate-800/60">
+    <div className="hg-card overflow-x-auto">
+      <table className="min-w-full divide-y divide-slate-300 dark:divide-slate-800 text-sm">
+        <thead className="bg-slate-100 dark:bg-slate-800/60 border-b border-slate-300 dark:border-slate-700">
           <tr>
             {['Model', 'Version', 'Accuracy', 'Precision', 'Recall', 'F1', 'FPR', 'FNR', 'Latency (ms)'].map(
               (h) => (
                 <th
                   key={h}
-                  className="px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:text-slate-300 uppercase"
+                  className="px-4 py-3 text-left text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase"
                 >
                   {h}
                 </th>

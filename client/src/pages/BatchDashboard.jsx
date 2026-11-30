@@ -75,7 +75,7 @@ export default function BatchDashboard() {
 
       <form
         onSubmit={handleUpload}
-        className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
+        className="hg-card p-5 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
       >
         <div>
           <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Batch Name</label>
@@ -84,7 +84,7 @@ export default function BatchDashboard() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="University Cohort 1"
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
+            className="hg-input py-2"
           />
         </div>
         <div>
@@ -92,7 +92,7 @@ export default function BatchDashboard() {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 px-3 py-2 text-sm"
+            className="hg-input py-2"
           >
             <option value="corporate">Corporate</option>
             <option value="education">Education</option>
@@ -114,7 +114,7 @@ export default function BatchDashboard() {
         <button
           type="submit"
           disabled={!file || uploadMutation.isPending}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-sm font-semibold disabled:opacity-50"
+          className="hg-btn-primary"
         >
           <Upload className="w-4 h-4" />
           {uploadMutation.isPending ? 'Uploading...' : 'Queue Batch'}
@@ -124,11 +124,11 @@ export default function BatchDashboard() {
 
       {(batchesQuery.data?.items || []).length > 0 && (
         <div className="flex items-center gap-3">
-          <label className="text-xs font-semibold text-slate-600">Select Batch:</label>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Select Batch:</label>
           <select
             value={activeBatchId || ''}
             onChange={(e) => setSelectedBatchId(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm bg-white"
+            className="hg-input w-auto py-1.5"
           >
             {batchesQuery.data.items.map((b) => (
               <option key={b.id} value={b.id}>
@@ -141,14 +141,14 @@ export default function BatchDashboard() {
 
       {stats && (
         <>
-          <div className="bg-white rounded-xl border border-slate-200 p-4">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
+          <div className="hg-card p-4">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
               <span>
                 Batch Progress: {stats.progress.completed} / {stats.progress.total}
               </span>
               <span>{progressPct}%</span>
             </div>
-            <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div className="w-full h-2.5 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-full overflow-hidden">
               <div
                 className="h-full bg-emerald-600 transition-all duration-300"
                 style={{ width: `${progressPct}%` }}

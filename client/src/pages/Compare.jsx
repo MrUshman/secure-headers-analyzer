@@ -87,7 +87,7 @@ export default function Compare() {
         </div>
       )}
       {compareQuery.isError && (
-        <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
+        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {compareQuery.error?.response?.data?.error || 'Failed to compare scans.'}
         </div>
       )}

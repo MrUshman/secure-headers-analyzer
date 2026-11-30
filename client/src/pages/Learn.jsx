@@ -13,7 +13,7 @@ export default function Learn() {
 
     if (!item) {
       return (
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
+        <div className="hg-card p-8 text-center space-y-3">
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">Header Guide Not Found</h1>
           <Link to="/learn" className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 underline">
             Back to Learn Hub
@@ -34,7 +34,7 @@ export default function Learn() {
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Learn Hub
         </Link>
 
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+        <div className="hg-card p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{item.headerName}</h1>
@@ -46,7 +46,7 @@ export default function Learn() {
               href={item.mdnUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              className="hg-btn-secondary px-3 py-1.5 text-xs"
             >
               MDN Docs <ExternalLink className="w-3.5 h-3.5" />
             </a>
@@ -55,14 +55,14 @@ export default function Learn() {
           <p className="text-sm text-slate-700 dark:text-slate-300">{item.summary}</p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-              <h3 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700">
+              <h3 className="text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1">
                 Threats Mitigated
               </h3>
               <p className="text-sm text-slate-800 dark:text-slate-200">{item.attackMitigated}</p>
             </div>
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-              <h3 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
+            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700">
+              <h3 className="text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1">
                 Scoring Rubric (q)
               </h3>
               <p className="text-sm text-slate-800 dark:text-slate-200">{item.scoringRubric}</p>
@@ -70,24 +70,24 @@ export default function Learn() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 mb-1.5">
+            <h3 className="text-xs font-bold uppercase text-slate-600 dark:text-slate-400 mb-1.5">
               Recommended Value
             </h3>
-            <pre className="p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs font-mono overflow-x-auto">
+            <pre className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-emerald-300 text-xs font-mono overflow-x-auto">
               {item.recommendedValue}
             </pre>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase text-slate-500 dark:text-slate-400">
+            <h3 className="text-xs font-bold uppercase text-slate-600 dark:text-slate-400">
               Server & Edge Snippets
             </h3>
             {Object.entries(item.snippets).map(([platform, code]) => (
-              <div key={platform} className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
-                <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-xs font-semibold uppercase text-slate-700 dark:text-slate-200">
+              <div key={platform} className="rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">
+                <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border-b border-slate-300 dark:border-slate-700 text-xs font-semibold uppercase text-slate-700 dark:text-slate-200">
                   {platform}
                 </div>
-                <pre className="p-3 bg-slate-900 text-slate-100 text-xs font-mono whitespace-pre-wrap break-all">
+                <pre className="p-3 bg-slate-950 text-slate-100 text-xs font-mono whitespace-pre-wrap break-all">
                   {code}
                 </pre>
               </div>
@@ -133,11 +133,11 @@ export default function Learn() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold mb-2">
             <BookOpen className="w-3.5 h-3.5" /> Security Header Reference
           </div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Learn Hub</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
             Explore all 9 evaluated security controls, attack mitigations, and OWASP/MDN configurations.
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function Learn() {
                   <h2 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                     {item.headerName}
                   </h2>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold">
                     {item.weight}%
                   </span>
                 </div>

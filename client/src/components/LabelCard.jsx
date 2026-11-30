@@ -34,9 +34,9 @@ export default function LabelCard({ item, onSubmit, submitting }) {
   return (
     <form
       onSubmit={handleSave}
-      className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5"
+      className="hg-card p-6 space-y-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Blind Sample (RBSA Score Hidden)
@@ -47,14 +47,14 @@ export default function LabelCard({ item, onSubmit, submitting }) {
             {typeof item.consistency === 'number' ? `${Math.round(item.consistency * 100)}%` : 'N/A'}
           </div>
         </div>
-        <span className="text-xs font-mono text-slate-400">ID: {item.id}</span>
+        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">ID: {item.id}</span>
       </div>
 
       <div>
-        <h4 className="text-xs font-semibold uppercase text-slate-500 mb-2">
+        <h4 className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-2">
           Raw Response Headers
         </h4>
-        <div className="bg-slate-900 text-slate-100 rounded-lg p-4 font-mono text-xs space-y-1.5 max-h-72 overflow-y-auto">
+        <div className="bg-slate-950 border border-slate-800 text-slate-100 rounded-lg p-4 font-mono text-xs space-y-1.5 max-h-72 overflow-y-auto">
           {Object.entries(item.headersRaw || {}).length === 0 ? (
             <div className="text-slate-400">(no security headers present)</div>
           ) : (
@@ -68,7 +68,7 @@ export default function LabelCard({ item, onSubmit, submitting }) {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-slate-800 mb-2">
+        <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
           Assign Risk Label
         </label>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -79,8 +79,8 @@ export default function LabelCard({ item, onSubmit, submitting }) {
               onClick={() => setRiskClass(c.key)}
               className={`py-2.5 px-3 rounded-lg border text-sm font-semibold transition ${
                 riskClass === c.key
-                  ? `${c.cls} ring-2 ring-slate-900`
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? `${c.cls} ring-2 ring-slate-900 dark:ring-emerald-400`
+                  : 'border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
               }`}
             >
               {c.label}
@@ -91,7 +91,7 @@ export default function LabelCard({ item, onSubmit, submitting }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">
+          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">
             Confidence (1-5): {confidence}
           </label>
           <input
@@ -104,13 +104,13 @@ export default function LabelCard({ item, onSubmit, submitting }) {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-slate-600 mb-1">Notes</label>
+          <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Notes</label>
           <input
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Optional reasoning..."
-            className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+            className="hg-input py-1.5 text-sm"
           />
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function LabelCard({ item, onSubmit, submitting }) {
       <button
         type="submit"
         disabled={!riskClass || submitting}
-        className="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-50"
+        className="hg-btn-primary text-sm"
       >
         {submitting ? 'Saving...' : 'Submit Label & Next'}
       </button>

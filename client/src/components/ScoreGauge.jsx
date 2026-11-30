@@ -48,7 +48,7 @@ export default function ScoreGauge({ score = 0, riskIndex = 100, riskClass = 'cr
         <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
           {gradeInfo.label}
         </div>
-        <div className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+        <div className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-[11px] font-mono text-slate-700 dark:text-slate-300">
           Risk Index R = {riskIndex}
         </div>
       </div>

@@ -51,7 +51,7 @@ export default function ModelLab() {
           <button
             type="button"
             onClick={() => modelApi.exportDataset()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+            className="hg-btn-secondary text-xs"
           >
             <Download className="w-4 h-4" /> Export Anonymized CSV
           </button>
@@ -59,7 +59,7 @@ export default function ModelLab() {
             type="button"
             onClick={() => trainMutation.mutate({})}
             disabled={trainMutation.isPending}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-emerald-700 disabled:opacity-50"
+            className="hg-btn-primary text-xs"
           >
             <Play className="w-4 h-4" />
             {trainMutation.isPending ? 'Training Pipeline...' : 'Train & Evaluate Models'}
@@ -68,12 +68,12 @@ export default function ModelLab() {
       </div>
 
       {trainMsg && (
-        <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-800">
+        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-sm text-emerald-800 dark:text-emerald-200">
           {trainMsg}
         </div>
       )}
       {trainError && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
+        <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
           {trainError}
         </div>
       )}
