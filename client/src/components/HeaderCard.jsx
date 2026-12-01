@@ -27,7 +27,7 @@ export default function HeaderCard({ title, quality, rawValue, notes }) {
   const meta = statusMeta(quality);
 
   return (
-    <div className="hg-card-hover p-4 flex flex-col justify-between gap-3">
+    <div className="group hg-card-hover p-4 flex flex-col justify-between gap-3">
       <div className="flex items-start justify-between gap-2">
         <h4 className="font-semibold text-slate-900 dark:text-slate-100 text-sm leading-snug">
           {title}
@@ -38,7 +38,7 @@ export default function HeaderCard({ title, quality, rawValue, notes }) {
       </div>
 
       {/* Render raw untrusted header value strictly as plain text (never dangerouslySetInnerHTML) */}
-      <div className="bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-800 rounded-lg p-3 text-xs font-mono text-slate-800 dark:text-slate-300 break-all max-h-28 overflow-y-auto">
+      <div className="bg-slate-50 dark:bg-slate-950/90 border border-slate-300 dark:border-slate-800 group-hover:border-slate-400 dark:group-hover:border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-800 dark:text-slate-300 break-all max-h-28 overflow-y-auto transition-colors duration-150">
         {rawValue ? String(rawValue) : '(header not returned)'}
       </div>
 

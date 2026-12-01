@@ -190,7 +190,7 @@ export default function Monitoring() {
             return (
               <div
                 key={m.id}
-                className="hg-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="hg-card-hover p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -252,7 +252,7 @@ export default function Monitoring() {
                     type="button"
                     onClick={() => runMutation.mutate(m.id)}
                     disabled={runMutation.isPending}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white text-xs font-semibold hover:bg-slate-800 dark:hover:bg-emerald-700"
+                    className="hg-btn-primary text-xs px-3 py-1.5"
                   >
                     <Play className="w-3.5 h-3.5" /> Run now
                   </button>
@@ -261,14 +261,14 @@ export default function Monitoring() {
                     onClick={() =>
                       updateMutation.mutate({ id: m.id, payload: { active: !m.active } })
                     }
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="hg-btn-secondary text-xs px-3 py-1.5"
                   >
                     <Pause className="w-3.5 h-3.5" /> {m.active ? 'Pause' : 'Resume'}
                   </button>
                   <button
                     type="button"
                     onClick={() => deleteMutation.mutate(m.id)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-300 dark:border-red-900 text-xs font-semibold text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-300 dark:border-red-900 text-xs font-semibold text-red-700 dark:text-red-400 hover:bg-red-50 hover:border-red-400 dark:hover:bg-red-950/40 active:translate-y-px transition-[transform,background-color,border-color] duration-150"
                     aria-label="Delete monitor"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

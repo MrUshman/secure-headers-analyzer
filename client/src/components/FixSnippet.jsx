@@ -33,9 +33,9 @@ export default function FixSnippet({ snippets = {} }) {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap transition ${
+              className={`px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap active:translate-y-px transition-[background-color,color,transform] duration-150 ${
                 activeTab === tab.key
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
@@ -46,7 +46,7 @@ export default function FixSnippet({ snippets = {} }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-white px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:bg-slate-700 shrink-0 transition"
+          className="inline-flex items-center gap-1 text-xs font-medium text-slate-200 hover:text-white px-2.5 py-1 rounded bg-slate-800 border border-slate-700 hover:border-slate-500 hover:bg-slate-700 active:translate-y-px shrink-0 transition-[background-color,border-color,color,transform] duration-150"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
           {copied ? 'Copied' : 'Copy'}

@@ -168,17 +168,17 @@ export default function Learn() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
+                  <h2 className="font-bold text-slate-900 dark:text-slate-100 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 text-sm transition-colors duration-150">
                     {item.headerName}
                   </h2>
-                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 group-hover:border-slate-400 dark:group-hover:border-slate-500 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors duration-150">
                     {item.weight}%
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-2">{item.summary}</p>
               </div>
               <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
-                Read guide <ArrowRight className="w-3.5 h-3.5" />
+                Read guide <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-150" />
               </div>
             </Link>
           ))}

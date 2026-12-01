@@ -29,7 +29,7 @@ export default function MetricsTable({ runs = [] }) {
             const m = run.metrics || {};
             const fmt = (v) => (typeof v === 'number' ? v.toFixed(3) : '-');
             return (
-              <tr key={run._id || `${run.name}-${idx}`}>
+              <tr key={run._id || `${run.name}-${idx}`} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors duration-150">
                 <td className="px-4 py-3 font-semibold uppercase text-slate-900 dark:text-slate-100">{run.name}</td>
                 <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-400">{run.version}</td>
                 <td className="px-4 py-3">{fmt(m.accuracy)}</td>

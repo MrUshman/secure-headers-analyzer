@@ -121,7 +121,7 @@ export default function ScanResult() {
           <button
             type="button"
             onClick={() => downloadBlob(`/scans/${scan.id}/fix-all`, `headerguard-fix-all-${scan.id}.json`)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 shadow-sm transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-emerald-400 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 hover:border-emerald-500 dark:hover:bg-emerald-900/60 hover:shadow active:translate-y-px shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-150"
           >
             <Wrench className="w-3.5 h-3.5" /> Fix-All Config
           </button>

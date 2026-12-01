@@ -17,8 +17,8 @@ export default function LearnHeader() {
           </div>
         </div>
       </div>
-      <Link to="/learn" className="hg-btn-secondary text-xs shrink-0">
-        Open Learn Hub <ArrowRight className="w-3.5 h-3.5" />
+      <Link to="/learn" className="group hg-btn-secondary text-xs shrink-0">
+        Open Learn Hub <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-150" />
       </Link>
     </div>
   );

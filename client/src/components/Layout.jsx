@@ -16,9 +16,9 @@ export default function Layout({ children }) {
   };
 
   const navClass = ({ isActive }) =>
-    `px-3 py-1.5 rounded-md text-xs xl:text-sm font-medium whitespace-nowrap transition ${
+    `px-3 py-1.5 rounded-md text-xs xl:text-sm font-medium whitespace-nowrap transition-[background-color,color,border-color] duration-150 ${
       isActive
-        ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white'
+        ? 'bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-sm'
         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white'
     }`;
 
@@ -26,12 +26,12 @@ export default function Layout({ children }) {
     <div className="min-h-screen flex flex-col bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-150">
       <header className="sticky top-0 z-30 border-b border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white text-base sm:text-lg shrink-0">
-            <span className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-emerald-600 text-white flex items-center justify-center">
+          <Link to="/" className="group flex items-center gap-2.5 font-bold text-slate-900 dark:text-white text-base sm:text-lg shrink-0">
+            <span className="w-8 h-8 rounded-lg bg-slate-900 group-hover:bg-slate-800 dark:bg-emerald-600 dark:group-hover:bg-emerald-500 text-white flex items-center justify-center transition-colors duration-150">
               <ShieldCheck className="w-4 h-4" />
             </span>
-            <span className="tracking-tight">HeaderGuard</span>
-            <span className="hidden sm:inline-flex text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+            <span className="tracking-tight group-hover:text-slate-700 dark:group-hover:text-emerald-300 transition-colors duration-150">HeaderGuard</span>
+            <span className="hidden sm:inline-flex text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 group-hover:border-slate-400 dark:group-hover:border-slate-600 transition-colors duration-150">
               H-HSHAF
             </span>
           </Link>

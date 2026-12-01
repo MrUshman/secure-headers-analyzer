@@ -19,7 +19,7 @@ export default function FindingList({ findings = [] }) {
   return (
     <div className="space-y-4">
       {findings.map((finding, idx) => (
-        <div key={`${finding.id}-${idx}`} className="hg-card p-5 sm:p-6">
+        <div key={`${finding.id}-${idx}`} className="hg-card hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <span

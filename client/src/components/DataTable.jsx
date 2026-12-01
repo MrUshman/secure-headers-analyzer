@@ -27,7 +27,7 @@ export default function DataTable({ columns, rows, emptyMessage = 'No records fo
             {rows.map((row, i) => (
               <tr
                 key={row.id || i}
-                className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                className="hover:bg-slate-100/80 dark:hover:bg-slate-800/60 transition-colors duration-150"
               >
                 {columns.map((col) => (
                   <td
