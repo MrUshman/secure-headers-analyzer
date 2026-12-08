@@ -25,6 +25,18 @@ Services:
 - API: `http://localhost:5000/api/health`
 - ML Service: `http://localhost:8000/health`
 
+## Production Deployment
+
+1. Copy `.env.example` to `.env` and set strong random `JWT_SECRET` and `JWT_REFRESH_SECRET` values (at least 32 characters each, different values) plus your live domain in `CLIENT_ORIGIN` (e.g., `https://yourdomain.com`).
+2. Start the production stack behind HTTPS TLS termination (Nginx Proxy Manager, Caddy, or Cloudflare):
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+   ```
+3. Provision your initial admin user (public self-signup always creates `viewer` accounts):
+   ```bash
+   docker compose exec api npm run seed:admin
+   ```
+
 ## Local Development (Without Docker)
 
 1. Start MongoDB (`27017`) and Redis (`6379`).

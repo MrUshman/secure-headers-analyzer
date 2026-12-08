@@ -1,4 +1,5 @@
 const { Worker } = require('bullmq');
+const env = require('../config/env');
 const { connectDB } = require('../config/db');
 const { getRedisConnection } = require('../config/redis');
 const Scan = require('../models/Scan');
@@ -166,6 +167,7 @@ async function processScanJob(scanId, fetchOptions = {}) {
 }
 
 async function startWorker() {
+  env.validateProductionEnv({ requireJwt: false });
   await connectDB();
   const worker = new Worker(
     QUEUE_NAME,

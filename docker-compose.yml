@@ -6,6 +6,11 @@ services:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
     networks:
       - internal
 
@@ -16,6 +21,11 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
     networks:
       - internal
 
@@ -27,17 +37,24 @@ services:
     ports:
       - "5000:5000"
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=${NODE_ENV:-development}
       - PORT=5000
       - MONGO_URI=mongodb://mongo:27017/headerguard
       - REDIS_URL=redis://redis:6379
       - JWT_SECRET=${JWT_SECRET:-dev_jwt_secret_change_in_production_32chars}
       - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-dev_refresh_secret_change_in_prod_32chars}
-      - CLIENT_ORIGIN=http://localhost:5173
+      - CLIENT_ORIGIN=${CLIENT_ORIGIN:-http://localhost:5173}
       - ML_SERVICE_URL=http://ml:8000
     depends_on:
-      - mongo
-      - redis
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
     networks:
       - internal
 
@@ -48,17 +65,19 @@ services:
     command: ["node", "src/queue/worker.js"]
     restart: unless-stopped
     environment:
-      - NODE_ENV=development
+      - NODE_ENV=${NODE_ENV:-development}
       - MONGO_URI=mongodb://mongo:27017/headerguard
       - REDIS_URL=redis://redis:6379
-      - SCAN_TIMEOUT_MS=10000
-      - MAX_REDIRECTS=5
-      - MAX_BODY_BYTES=1048576
-      - SCAN_RATE_PER_HOST=1
+      - SCAN_TIMEOUT_MS=${SCAN_TIMEOUT_MS:-10000}
+      - MAX_REDIRECTS=${MAX_REDIRECTS:-5}
+      - MAX_BODY_BYTES=${MAX_BODY_BYTES:-1048576}
+      - SCAN_RATE_PER_HOST=${SCAN_RATE_PER_HOST:-1}
       - ML_SERVICE_URL=http://ml:8000
     depends_on:
-      - mongo
-      - redis
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     networks:
       - internal
       - scanner_egress
@@ -67,13 +86,14 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
     restart: unless-stopped
     ports:
-      - "5173:5173"
-    environment:
-      - VITE_API_URL=http://localhost:5000/api
+      - "5173:80"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     networks:
       - internal
 
@@ -88,6 +108,11 @@ services:
       - MLFLOW_TRACKING_URI=file:///app/mlruns
     volumes:
       - ml_data:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
     networks:
       - internal
 
@@ -98,6 +123,4 @@ volumes:
 
 networks:
   internal:
-    driver: bridge
   scanner_egress:
-    driver: bridge

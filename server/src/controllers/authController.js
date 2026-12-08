@@ -16,9 +16,8 @@ async function register(req, res, next) {
     }
 
     const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
-    // First registered account can optionally be elevated by seed/admin; self-signup defaults to viewer
-    const userCount = await User.countDocuments();
-    const role = userCount === 0 ? 'admin' : 'viewer';
+    // Public self-registration always assigns lowest-privilege role; provision admins via seed:admin script
+    const role = 'viewer';
 
     const user = await User.create({ name, email, passwordHash, role });
     const token = signAccessToken(user);

@@ -7,10 +7,9 @@ const { buildFixAll } = require('../engine/remediation/fixAll');
 const { recordAudit } = require('../middleware/audit');
 
 function canAccessScan(scan, user) {
-  if (!scan) return false;
-  if (!scan.requestedBy) return true; // Guest scan accessible via scanId link
-  if (!user) return false;
-  return user.role === 'admin' || String(scan.requestedBy) === String(user.id);
+  if (!scan || !user) return false;
+  if (user.role === 'admin') return true;
+  return Boolean(scan.requestedBy && String(scan.requestedBy) === String(user.id));
 }
 
 async function createScan(req, res, next) {
@@ -158,7 +157,7 @@ async function listScans(req, res, next) {
 
 async function listRecentPublicScans(req, res, next) {
   try {
-    const filter = req.user ? { requestedBy: req.user.id, status: 'done' } : { requestedBy: null, status: 'done' };
+    const filter = { requestedBy: req.user.id, status: 'done' };
     const items = await Scan.find(filter)
       .select('url score riskIndex riskClass createdAt')
       .sort({ createdAt: -1 })
