@@ -5,38 +5,56 @@ const User = require('../models/User');
 
 const BCRYPT_ROUNDS = 12;
 
-async function main() {
-  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD || '';
-  const name = (process.env.ADMIN_NAME || 'HeaderGuard Admin').trim();
+async function ensureAdminFromEnv({ email, password, name = 'HeaderGuard Admin' } = {}) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const rawPassword = String(password || '');
+  const cleanName = String(name || 'HeaderGuard Admin').trim();
 
-  if (!email) {
+  if (!normalizedEmail) {
     throw new Error('ADMIN_EMAIL environment variable is required');
   }
-  if (password.length < 8) {
+  if (rawPassword.length < 8) {
     throw new Error('ADMIN_PASSWORD must be at least 8 characters long');
   }
 
-  await connectDB();
-
-  const existing = await User.findOne({ email });
+  const existing = await User.findOne({ email: normalizedEmail });
   if (existing) {
-    existing.role = 'admin';
-    existing.name = name || existing.name;
-    existing.passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
-    await existing.save();
-    console.log(`[seed:admin] Updated existing user ${email} to admin role.`);
-  } else {
-    const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
-    await User.create({ name, email, passwordHash, role: 'admin' });
-    console.log(`[seed:admin] Created admin account ${email}.`);
+    if (existing.role !== 'admin') {
+      existing.role = 'admin';
+      existing.name = cleanName || existing.name;
+      await existing.save();
+      console.log(`[seed:admin] Promoted existing user ${normalizedEmail} to admin role.`);
+    }
+    return existing;
   }
 
+  const passwordHash = await bcrypt.hash(rawPassword, BCRYPT_ROUNDS);
+  const created = await User.create({
+    name: cleanName,
+    email: normalizedEmail,
+    passwordHash,
+    role: 'admin'
+  });
+  console.log(`[seed:admin] Created admin account ${normalizedEmail}.`);
+  return created;
+}
+
+async function runCli() {
+  await connectDB();
+  await ensureAdminFromEnv({
+    email: process.env.ADMIN_EMAIL,
+    password: process.env.ADMIN_PASSWORD,
+    name: process.env.ADMIN_NAME
+  });
   await mongoose.disconnect();
 }
 
-main().catch(async (err) => {
-  console.error('[seed:admin] Failed:', err.message);
-  await mongoose.disconnect().catch(() => {});
-  process.exit(1);
-});
+if (require.main === module) {
+  runCli().catch(async (err) => {
+    console.error('[seed:admin] Failed:', err.message);
+    await mongoose.disconnect().catch(() => {});
+    process.exit(1);
+  });
+}
+
+module.exports = { ensureAdminFromEnv };
