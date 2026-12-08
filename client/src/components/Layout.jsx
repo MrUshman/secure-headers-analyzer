@@ -4,6 +4,32 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
 
+function getUserInitials(name) {
+  const parts = String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return 'U';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
+
+function UserChip({ user, maxWidthClass = 'max-w-[140px]' }) {
+  return (
+    <div
+      title={user.email || user.name}
+      className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-slate-50 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 shadow-sm transition-colors duration-150"
+    >
+      <span className="w-6 h-6 rounded-full bg-slate-900 dark:bg-emerald-600 text-white text-[10px] font-bold tracking-wider flex items-center justify-center shrink-0">
+        {getUserInitials(user.name)}
+      </span>
+      <span className={`text-xs font-semibold text-slate-900 dark:text-slate-100 ${maxWidthClass} truncate`}>
+        {user.name}
+      </span>
+    </div>
+  );
+}
+
 export default function Layout({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -80,16 +106,11 @@ export default function Layout({ children }) {
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
             {user ? (
-              <div className="flex items-center gap-2 pl-2.5 border-l border-slate-300 dark:border-slate-700">
-                <span className="text-xs font-medium text-slate-700 dark:text-slate-300 max-w-[140px] truncate">
-                  {user.name}
-                </span>
-                <span className="uppercase text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-                  {user.role}
-                </span>
+              <div className="flex items-center gap-2.5 pl-2.5 border-l border-slate-300 dark:border-slate-700">
+                <UserChip user={user} />
                 <button
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-300 dark:hover:bg-red-950/40 dark:hover:text-red-300 dark:hover:border-red-800 active:translate-y-px shadow-sm transition-[background-color,color,border-color,transform] duration-150"
                 >
                   <LogOut className="w-3.5 h-3.5" /> Logout
                 </button>
@@ -167,12 +188,10 @@ export default function Layout({ children }) {
             <div className={`${user ? 'pt-3 border-t border-slate-300 dark:border-slate-800 ' : ''}flex items-center justify-between`}>
               {user ? (
                 <>
-                  <span className="text-xs text-slate-700 dark:text-slate-300">
-                    {user.name} <strong className="uppercase text-emerald-700 dark:text-emerald-400">({user.role})</strong>
-                  </span>
+                  <UserChip user={user} maxWidthClass="max-w-[160px]" />
                   <button
                     onClick={handleLogout}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-950/60 transition-colors duration-150"
                   >
                     <LogOut className="w-3.5 h-3.5" /> Logout
                   </button>
