@@ -17,8 +17,14 @@ export default function Register() {
     setError('');
     setLoading(true);
     try {
-      await register(payload);
-      navigate('/', { replace: true });
+      const registeredUser = await register(payload);
+      navigate('/login', {
+        replace: true,
+        state: {
+          registeredEmail: registeredUser?.email || payload.email,
+          signupSuccess: true
+        }
+      });
     } catch (err) {
       setError(err.response?.data?.error || 'Registration failed');
     } finally {

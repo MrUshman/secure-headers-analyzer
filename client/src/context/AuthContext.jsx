@@ -76,7 +76,6 @@ export function AuthProvider({ children }) {
 
   const register = async (payload) => {
     const data = await authApi.register(payload);
-    persistSession(data);
     return data.user;
   };
 

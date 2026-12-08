@@ -1,11 +1,24 @@
-import { useState } from 'react';
-import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { CheckCircle2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 
-export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
+export default function AuthForm({
+  mode = 'login',
+  onSubmit,
+  error,
+  notice = '',
+  initialEmail = '',
+  loading
+}) {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    if (initialEmail) {
+      setEmail(initialEmail);
+    }
+  }, [initialEmail]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,10 +40,19 @@ export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
             {mode === 'register' ? 'Create Account' : 'Sign In'}
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Access history, monitoring, and research tools
+            {mode === 'register'
+              ? 'Create your HeaderGuard account to get started'
+              : 'Sign in with your credentials to continue'}
           </p>
         </div>
       </div>
+
+      {!error && notice && (
+        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-sm text-emerald-800 dark:text-emerald-200 flex items-start gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+          <span>{notice}</span>
+        </div>
+      )}
 
       {error && (
         <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-sm text-red-700 dark:text-red-300">
