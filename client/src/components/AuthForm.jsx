@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
 
 export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -83,16 +84,28 @@ export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
         >
           Password
         </label>
-        <input
-          id="auth-password"
-          type="password"
-          autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-          required
-          minLength={mode === 'register' ? 8 : 1}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="hg-input"
-        />
+        <div className="relative">
+          <input
+            id="auth-password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+            required
+            minLength={mode === 'register' ? 8 : 1}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="hg-input pr-10"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-pressed={showPassword}
+            title={showPassword ? 'Hide password' : 'Show password'}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 dark:focus-visible:ring-emerald-500/40 transition-colors duration-150"
+          >
+            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+          </button>
+        </div>
       </div>
 
       <button type="submit" disabled={loading} className="w-full hg-btn-primary py-2.5">
