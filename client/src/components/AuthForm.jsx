@@ -39,47 +39,59 @@ export default function AuthForm({ mode = 'login', onSubmit, error, loading }) {
 
       {mode === 'register' && (
         <div>
-          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+          <label
+            htmlFor="auth-name"
+            className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+          >
             Full Name
           </label>
           <input
+            id="auth-name"
             type="text"
+            autoComplete="name"
             required
             minLength={2}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="hg-input"
-            placeholder="Alex Researcher"
           />
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+        <label
+          htmlFor="auth-email"
+          className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+        >
           Email Address
         </label>
         <input
+          id="auth-email"
           type="email"
+          autoComplete="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="hg-input"
-          placeholder="you@example.com"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+        <label
+          htmlFor="auth-password"
+          className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5"
+        >
           Password
         </label>
         <input
+          id="auth-password"
           type="password"
+          autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
           required
           minLength={mode === 'register' ? 8 : 1}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="hg-input"
-          placeholder="••••••••"
         />
       </div>
 
