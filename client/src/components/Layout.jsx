@@ -36,48 +36,46 @@ export default function Layout({ children }) {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1 overflow-x-auto py-1">
-            <NavLink to="/" className={navClass} end>
-              Scan
-            </NavLink>
-            <NavLink to="/learn" className={navClass}>
-              Learn
-            </NavLink>
-            <NavLink to="/csp-builder" className={navClass}>
-              CSP Builder
-            </NavLink>
-            <NavLink to="/about" className={navClass}>
-              About
-            </NavLink>
-            {user && (
-              <>
-                <NavLink to="/history" className={navClass}>
-                  History
-                </NavLink>
-                <NavLink to="/compare" className={navClass}>
-                  Compare
-                </NavLink>
-                <NavLink to="/monitoring" className={navClass}>
-                  Monitoring
-                </NavLink>
-              </>
-            )}
-            {(user?.role === 'analyst' || user?.role === 'admin') && (
-              <>
-                <NavLink to="/batches" className={navClass}>
-                  Batches
-                </NavLink>
-                <NavLink to="/labels" className={navClass}>
-                  Label Tool
-                </NavLink>
-              </>
-            )}
-            {user?.role === 'admin' && (
-              <NavLink to="/models" className={navClass}>
-                Model Lab
+          {user && (
+            <nav className="hidden lg:flex items-center gap-1 overflow-x-auto py-1">
+              <NavLink to="/" className={navClass} end>
+                Scan
               </NavLink>
-            )}
-          </nav>
+              <NavLink to="/learn" className={navClass}>
+                Learn
+              </NavLink>
+              <NavLink to="/csp-builder" className={navClass}>
+                CSP Builder
+              </NavLink>
+              <NavLink to="/about" className={navClass}>
+                About
+              </NavLink>
+              <NavLink to="/history" className={navClass}>
+                History
+              </NavLink>
+              <NavLink to="/compare" className={navClass}>
+                Compare
+              </NavLink>
+              <NavLink to="/monitoring" className={navClass}>
+                Monitoring
+              </NavLink>
+              {(user.role === 'analyst' || user.role === 'admin') && (
+                <>
+                  <NavLink to="/batches" className={navClass}>
+                    Batches
+                  </NavLink>
+                  <NavLink to="/labels" className={navClass}>
+                    Label Tool
+                  </NavLink>
+                </>
+              )}
+              {user.role === 'admin' && (
+                <NavLink to="/models" className={navClass}>
+                  Model Lab
+                </NavLink>
+              )}
+            </nav>
+          )}
 
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
@@ -125,50 +123,48 @@ export default function Layout({ children }) {
 
         {open && (
           <div className="lg:hidden border-t border-slate-300 dark:border-slate-800 px-4 py-4 bg-white dark:bg-slate-900 space-y-3">
-            <div className="grid grid-cols-2 gap-1.5">
-              <NavLink to="/" className={navClass} onClick={() => setOpen(false)} end>
-                Scan
-              </NavLink>
-              <NavLink to="/learn" className={navClass} onClick={() => setOpen(false)}>
-                Learn Hub
-              </NavLink>
-              <NavLink to="/csp-builder" className={navClass} onClick={() => setOpen(false)}>
-                CSP Builder
-              </NavLink>
-              <NavLink to="/about" className={navClass} onClick={() => setOpen(false)}>
-                About
-              </NavLink>
-              {user && (
-                <>
-                  <NavLink to="/history" className={navClass} onClick={() => setOpen(false)}>
-                    History
-                  </NavLink>
-                  <NavLink to="/compare" className={navClass} onClick={() => setOpen(false)}>
-                    Compare
-                  </NavLink>
-                  <NavLink to="/monitoring" className={navClass} onClick={() => setOpen(false)}>
-                    Monitoring
-                  </NavLink>
-                </>
-              )}
-              {(user?.role === 'analyst' || user?.role === 'admin') && (
-                <>
-                  <NavLink to="/batches" className={navClass} onClick={() => setOpen(false)}>
-                    Batches
-                  </NavLink>
-                  <NavLink to="/labels" className={navClass} onClick={() => setOpen(false)}>
-                    Label Tool
-                  </NavLink>
-                </>
-              )}
-              {user?.role === 'admin' && (
-                <NavLink to="/models" className={navClass} onClick={() => setOpen(false)}>
-                  Model Lab
+            {user && (
+              <div className="grid grid-cols-2 gap-1.5">
+                <NavLink to="/" className={navClass} onClick={() => setOpen(false)} end>
+                  Scan
                 </NavLink>
-              )}
-            </div>
+                <NavLink to="/learn" className={navClass} onClick={() => setOpen(false)}>
+                  Learn Hub
+                </NavLink>
+                <NavLink to="/csp-builder" className={navClass} onClick={() => setOpen(false)}>
+                  CSP Builder
+                </NavLink>
+                <NavLink to="/about" className={navClass} onClick={() => setOpen(false)}>
+                  About
+                </NavLink>
+                <NavLink to="/history" className={navClass} onClick={() => setOpen(false)}>
+                  History
+                </NavLink>
+                <NavLink to="/compare" className={navClass} onClick={() => setOpen(false)}>
+                  Compare
+                </NavLink>
+                <NavLink to="/monitoring" className={navClass} onClick={() => setOpen(false)}>
+                  Monitoring
+                </NavLink>
+                {(user.role === 'analyst' || user.role === 'admin') && (
+                  <>
+                    <NavLink to="/batches" className={navClass} onClick={() => setOpen(false)}>
+                      Batches
+                    </NavLink>
+                    <NavLink to="/labels" className={navClass} onClick={() => setOpen(false)}>
+                      Label Tool
+                    </NavLink>
+                  </>
+                )}
+                {user.role === 'admin' && (
+                  <NavLink to="/models" className={navClass} onClick={() => setOpen(false)}>
+                    Model Lab
+                  </NavLink>
+                )}
+              </div>
+            )}
 
-            <div className="pt-3 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between">
+            <div className={`${user ? 'pt-3 border-t border-slate-300 dark:border-slate-800 ' : ''}flex items-center justify-between`}>
               {user ? (
                 <>
                   <span className="text-xs text-slate-700 dark:text-slate-300">
@@ -214,17 +210,19 @@ export default function Layout({ children }) {
             HeaderGuard (H-HSHAF) — Passive HTTP Security Header Analyzer. Scores do not replace a
             full application security test.
           </span>
-          <div className="flex items-center gap-4 font-medium">
-            <Link to="/learn" className="hover:text-slate-900 dark:hover:text-emerald-400">
-              Learn Hub
-            </Link>
-            <Link to="/csp-builder" className="hover:text-slate-900 dark:hover:text-emerald-400">
-              CSP Builder
-            </Link>
-            <Link to="/about" className="hover:text-slate-900 dark:hover:text-emerald-400">
-              Methodology
-            </Link>
-          </div>
+          {user && (
+            <div className="flex items-center gap-4 font-medium">
+              <Link to="/learn" className="hover:text-slate-900 dark:hover:text-emerald-400">
+                Learn Hub
+              </Link>
+              <Link to="/csp-builder" className="hover:text-slate-900 dark:hover:text-emerald-400">
+                CSP Builder
+              </Link>
+              <Link to="/about" className="hover:text-slate-900 dark:hover:text-emerald-400">
+                Methodology
+              </Link>
+            </div>
+          )}
         </div>
       </footer>
     </div>

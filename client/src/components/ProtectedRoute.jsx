@@ -2,7 +2,14 @@ import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function ProtectedRoute({ children, roles }) {
-  const { user } = useAuth();
+  const { user, checkingAuth } = useAuth();
+  if (checkingAuth) {
+    return (
+      <div className="hg-card p-8 text-center text-sm text-slate-600 dark:text-slate-300 animate-pulse">
+        Verifying session...
+      </div>
+    );
+  }
   if (!user) {
     return <Navigate to="/login" replace />;
   }
